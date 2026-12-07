@@ -264,6 +264,16 @@ body.edit-mode [data-editable]:focus {
   width: 40mm; height: 55mm; opacity: 0.08; pointer-events: none; z-index: 0;
 }
 
+/* ── KENE BAND (patrón amazónico bajo el banner) ── */
+.kene-band {
+  position: absolute;
+  top: 78mm; left: 0; right: 0;
+  height: 7mm;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.18;
+}
+
 /* ── PRINT ── */
 @media print {
   body { margin: 0; padding: 0; background: white; }
@@ -1469,6 +1479,59 @@ async function saveVersion() {
     btn.disabled = false;
   }
 }
+
+// ── KENE BAND: patrón geométrico amazónico (kené Shipibo-Conibo) ──
+(function() {
+  var G = '#1B3A1F'; // deep-green
+  function keneSVG(id) {
+    // viewBox 800×24, pattern unit 40×24 → 20 rombos a lo ancho
+    // Estructura: frame top/bottom · zigzag borde · línea interior · cadena de rombos con L-marks
+    var p = '<defs><pattern id="' + id + '" x="0" y="0" width="40" height="24" patternUnits="userSpaceOnUse">'
+      // ── líneas marco
+      + '<line x1="0" y1="0.6" x2="40" y2="0.6" stroke="' + G + '" stroke-width="1.1"/>'
+      + '<line x1="0" y1="23.4" x2="40" y2="23.4" stroke="' + G + '" stroke-width="1.1"/>'
+      // ── zigzag superior (período 20, amplitud 3)
+      + '<path d="M0,2.5 L10,5.5 L20,2.5 L30,5.5 L40,2.5" stroke="' + G + '" stroke-width="0.65" fill="none" stroke-linejoin="miter"/>'
+      // ── zigzag inferior
+      + '<path d="M0,21.5 L10,18.5 L20,21.5 L30,18.5 L40,21.5" stroke="' + G + '" stroke-width="0.65" fill="none" stroke-linejoin="miter"/>'
+      // ── línea interior superior/inferior (bordura interna)
+      + '<line x1="0" y1="7" x2="40" y2="7" stroke="' + G + '" stroke-width="0.5" opacity="0.65"/>'
+      + '<line x1="0" y1="17" x2="40" y2="17" stroke="' + G + '" stroke-width="0.5" opacity="0.65"/>'
+      // ── triángulos en pico de zigzag (marca Ashaninka)
+      + '<path d="M9,5.5 L10,7 L11,5.5 Z" fill="' + G + '" opacity="0.85"/>'
+      + '<path d="M29,5.5 L30,7 L31,5.5 Z" fill="' + G + '" opacity="0.85"/>'
+      + '<path d="M9,18.5 L10,17 L11,18.5 Z" fill="' + G + '" opacity="0.85"/>'
+      + '<path d="M29,18.5 L30,17 L31,18.5 Z" fill="' + G + '" opacity="0.85"/>'
+      // ── rombo exterior (centro 20,12; hw=9, hh=5)
+      + '<path d="M20,7 L29,12 L20,17 L11,12 Z" stroke="' + G + '" stroke-width="1.1" fill="none" stroke-linejoin="miter"/>'
+      // ── rombo interior concéntrico (hw=5, hh=3)
+      + '<path d="M20,9 L25,12 L20,15 L15,12 Z" stroke="' + G + '" stroke-width="0.7" fill="none" stroke-linejoin="miter"/>'
+      // ── línea espinal horizontal (conecta rombos)
+      + '<line x1="0" y1="12" x2="11" y2="12" stroke="' + G + '" stroke-width="0.85"/>'
+      + '<line x1="29" y1="12" x2="40" y2="12" stroke="' + G + '" stroke-width="0.85"/>'
+      // ── barra vertical central (laberinto kené)
+      + '<line x1="20" y1="7" x2="20" y2="17" stroke="' + G + '" stroke-width="0.5" opacity="0.45"/>'
+      // ── pequeño rombo lleno en espinal (detalle Shipibo)
+      + '<path d="M5.5,11 L7,12 L5.5,13 L4,12 Z" fill="' + G + '" opacity="0.75"/>'
+      + '<path d="M34.5,11 L36,12 L34.5,13 L33,12 Z" fill="' + G + '" opacity="0.75"/>'
+      // ── marcas L en cada cuadrante del rombo (kené auténtico)
+      + '<path d="M15,9 L13,9 L13,11" stroke="' + G + '" stroke-width="0.55" fill="none"/>'
+      + '<path d="M25,9 L27,9 L27,11" stroke="' + G + '" stroke-width="0.55" fill="none"/>'
+      + '<path d="M15,15 L13,15 L13,13" stroke="' + G + '" stroke-width="0.55" fill="none"/>'
+      + '<path d="M25,15 L27,15 L27,13" stroke="' + G + '" stroke-width="0.55" fill="none"/>'
+      + '</pattern></defs>'
+      + '<rect width="800" height="24" fill="url(#' + id + ')"/>';
+    return '<svg style="display:block;width:100%;height:100%;" viewBox="0 0 800 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' + p + '</svg>';
+  }
+
+  document.querySelectorAll('.page:not(.portada)').forEach(function(page, i) {
+    var band = document.createElement('div');
+    band.className = 'kene-band';
+    band.setAttribute('aria-hidden', 'true');
+    band.innerHTML = keneSVG('kp' + (i + 2));
+    page.appendChild(band);
+  });
+})();
 </script>
 
 </body>
