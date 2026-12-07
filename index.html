@@ -33,8 +33,8 @@ body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-ser
   overflow: hidden;
   position: relative;
   background-color: var(--parchment);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cpath d='M150,280 Q80,200 60,100 Q90,160 150,280 M150,280 Q100,180 120,60 Q130,150 150,280 M150,280 Q200,180 180,60 Q170,150 150,280 M150,280 Q220,200 240,100 Q210,160 150,280' fill='none' stroke='%232D5A2D' stroke-width='1.5' opacity='0.06'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='280' viewBox='0 0 240 280'%3E%3C!-- palm trunk --%3E%3Cpath d='M120,280 Q118,230 120,180 Q122,130 120,90' stroke='%232D5A2D' stroke-width='5' fill='none' stroke-linecap='round' opacity='0.07'/%3E%3C!-- fronds --%3E%3Cpath d='M120,90 Q90,68 60,76 Q78,70 100,84 Q78,70 62,80 Q84,72 106,86Z' fill='%232D5A2D' opacity='0.07'/%3E%3Cpath d='M120,90 Q150,68 180,76 Q162,70 140,84 Q162,70 178,80 Q156,72 134,86Z' fill='%232D5A2D' opacity='0.07'/%3E%3Cpath d='M120,90 Q96,56 76,36 Q100,70 115,86Z' fill='%232D5A2D' opacity='0.07'/%3E%3Cpath d='M120,90 Q144,56 164,36 Q140,70 125,86Z' fill='%232D5A2D' opacity='0.07'/%3E%3Cpath d='M120,90 Q114,42 117,10 Q118,52 120,80Z' fill='%232D5A2D' opacity='0.07'/%3E%3C/svg%3E");
+  background-size: 240px 280px;
   background-position: center;
   margin: 20px auto;
   box-shadow: 0 12px 48px rgba(0,0,0,0.25);
@@ -199,6 +199,9 @@ body.edit-mode [data-editable]:focus {
   cursor: text;
 }
 
+/* ── PORTADA hover fix ── */
+.portada:hover .hero-btns { opacity: 1; }
+
 /* ── PORTADA ── */
 .portada { background: #0A180C; }
 .portada-gradient {
@@ -239,6 +242,16 @@ body.edit-mode [data-editable]:focus {
 .portada-contact-val { font-family: 'Inter', sans-serif; font-size: 9pt; color: var(--cream); }
 .portada-sep { width: 1px; height: 20px; background: rgba(196,125,14,0.4); }
 
+/* ── PALM CORNER (inner pages) ── */
+.corner-palm-r {
+  position: absolute; bottom: 0; right: 0;
+  width: 55mm; height: 70mm; opacity: 0.11; pointer-events: none; z-index: 0;
+}
+.corner-palm-l {
+  position: absolute; bottom: 0; left: 0;
+  width: 40mm; height: 55mm; opacity: 0.08; pointer-events: none; z-index: 0;
+}
+
 /* ── PRINT ── */
 @media print {
   body { margin: 0; padding: 0; background: white; }
@@ -271,14 +284,126 @@ body.edit-mode [data-editable]:focus {
   <img id="imgP1" class="hero-img" src="./fotos/cover_noche.jpg" alt="Madera Labrada Lodge">
   <div class="portada-gradient"></div>
 
-  <!-- Large leaf cluster bottom-right -->
-  <svg style="position:absolute;bottom:30mm;right:0;width:80mm;opacity:0.2;pointer-events:none;" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
-    <path d="M220,270 Q160,200 80,80 Q130,170 220,270 M220,270 Q180,190 120,60 Q165,175 220,270 M220,270 Q200,180 170,55 Q200,185 220,270 M220,270 Q240,185 260,70 Q245,185 220,270 M220,270 Q255,195 275,90 Q252,195 220,270" fill="#2D5A2D"/>
-    <path d="M160,280 Q60,230 10,120 Q40,160 90,180 Q120,195 160,280 M160,280 Q70,220 25,110 Q55,155 95,175 Q125,190 160,280" fill="#1B3A1F" opacity="0.8"/>
-    <path d="M200,280 Q180,240 195,180 Q220,220 200,280 M200,280 Q205,245 185,185 Q195,220 200,280" fill="#3D6B40" opacity="0.7"/>
-    <path d="M240,280 Q200,230 140,110 Q175,185 240,280 M240,280 Q220,225 170,105 Q205,185 240,280" fill="#2D5A2D" opacity="0.6"/>
-    <!-- fern fronds -->
-    <path d="M250,275 Q240,255 230,240 Q245,250 250,275 M250,275 Q255,250 260,230 Q255,255 250,275" fill="#3D6B40" opacity="0.5"/>
+  <!-- Palm tree LEFT tall -->
+  <svg style="position:absolute;bottom:22mm;left:-4mm;width:52mm;opacity:0.28;pointer-events:none;z-index:1;" viewBox="0 0 160 320" xmlns="http://www.w3.org/2000/svg">
+    <!-- trunk -->
+    <path d="M80,320 Q76,280 78,240 Q82,200 79,160 Q76,120 80,80" stroke="#4A7A30" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M80,320 Q84,280 82,240 Q78,200 81,160 Q84,120 80,80" stroke="#2D5A20" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <!-- trunk rings -->
+    <ellipse cx="79" cy="110" rx="5" ry="2" fill="#3D6B28" opacity="0.5"/>
+    <ellipse cx="79" cy="150" rx="5" ry="2" fill="#3D6B28" opacity="0.5"/>
+    <ellipse cx="79" cy="190" rx="5" ry="2" fill="#3D6B28" opacity="0.5"/>
+    <ellipse cx="79" cy="230" rx="5" ry="2" fill="#3D6B28" opacity="0.5"/>
+    <!-- fronds -->
+    <path d="M80,80 Q50,60 20,70 Q35,65 55,75 Q40,65 25,75 Q42,68 60,78Z" fill="#3D7030"/>
+    <path d="M80,80 Q110,60 140,70 Q125,65 105,75 Q120,65 135,75 Q118,68 100,78Z" fill="#2D6025"/>
+    <path d="M80,80 Q55,45 30,30 Q48,50 65,65 Q48,46 38,30 Q55,52 68,68Z" fill="#4A7830"/>
+    <path d="M80,80 Q105,45 130,30 Q112,50 95,65 Q112,46 122,30 Q105,52 92,68Z" fill="#3A6828"/>
+    <path d="M80,80 Q62,38 50,10 Q63,42 72,62 Q62,38 58,10 Q68,44 75,66Z" fill="#4A8035"/>
+    <path d="M80,80 Q98,38 110,10 Q97,42 88,62 Q98,38 102,10 Q92,44 85,66Z" fill="#3D7030"/>
+    <path d="M80,80 Q75,30 78,0 Q79,38 80,62Z" fill="#4A7830"/>
+    <!-- coconuts -->
+    <circle cx="77" cy="82" r="4" fill="#8B6020" opacity="0.8"/>
+    <circle cx="83" cy="85" r="3.5" fill="#7A5518" opacity="0.8"/>
+  </svg>
+
+  <!-- Palm tree RIGHT tall -->
+  <svg style="position:absolute;bottom:18mm;right:-6mm;width:65mm;opacity:0.30;pointer-events:none;z-index:1;" viewBox="0 0 200 360" xmlns="http://www.w3.org/2000/svg">
+    <!-- trunk curved -->
+    <path d="M100,360 Q94,310 97,265 Q103,220 100,175 Q97,130 103,85" stroke="#4A7A30" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M100,360 Q106,310 103,265 Q97,220 100,175 Q103,130 97,85" stroke="#2D5A20" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <!-- rings -->
+    <ellipse cx="100" cy="120" rx="6" ry="2.5" fill="#3D6B28" opacity="0.5"/>
+    <ellipse cx="100" cy="165" rx="6" ry="2.5" fill="#3D6B28" opacity="0.5"/>
+    <ellipse cx="100" cy="210" rx="6" ry="2.5" fill="#3D6B28" opacity="0.5"/>
+    <ellipse cx="100" cy="255" rx="6" ry="2.5" fill="#3D6B28" opacity="0.5"/>
+    <!-- fronds wide -->
+    <path d="M103,85 Q65,58 25,68 Q48,60 72,74 Q50,60 32,72 Q55,62 78,76Z" fill="#3D7030"/>
+    <path d="M103,85 Q141,58 175,68 Q152,60 128,74 Q150,60 168,72 Q145,62 122,76Z" fill="#2D6025"/>
+    <path d="M103,85 Q72,42 40,22 Q62,52 84,70 Q60,44 48,22 Q70,54 86,72Z" fill="#4A7830"/>
+    <path d="M103,85 Q134,42 160,22 Q138,52 116,70 Q140,44 152,22 Q130,54 114,72Z" fill="#3A6828"/>
+    <path d="M103,85 Q82,32 68,0 Q84,40 94,66 Q78,32 72,0 Q88,42 96,68Z" fill="#4A8035"/>
+    <path d="M103,85 Q124,32 138,0 Q122,40 112,66 Q128,32 134,0 Q118,42 110,68Z" fill="#3D7030"/>
+    <path d="M103,85 Q98,25 100,0 Q101,32 102,65Z" fill="#4A7830"/>
+    <!-- coconuts cluster -->
+    <circle cx="99" cy="88" r="5" fill="#8B6020" opacity="0.8"/>
+    <circle cx="107" cy="91" r="4.5" fill="#7A5518" opacity="0.8"/>
+    <circle cx="103" cy="96" r="4" fill="#9A6B22" opacity="0.7"/>
+  </svg>
+
+  <!-- Small palm silhouette top-left -->
+  <svg style="position:absolute;top:15mm;left:8mm;width:30mm;opacity:0.18;pointer-events:none;z-index:1;" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50,200 Q48,165 50,130 Q52,95 50,60" stroke="#4A7A30" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M50,60 Q28,42 8,50 Q22,44 38,54 Q22,44 10,54 Q28,46 44,58Z" fill="#3D7030"/>
+    <path d="M50,60 Q72,42 92,50 Q78,44 62,54 Q78,44 90,54 Q72,46 56,58Z" fill="#2D6025"/>
+    <path d="M50,60 Q32,30 18,12 Q34,38 44,55Z" fill="#4A7830"/>
+    <path d="M50,60 Q68,30 82,12 Q66,38 56,55Z" fill="#3A6828"/>
+    <path d="M50,60 Q46,20 48,0 Q49,28 50,52Z" fill="#4A8035"/>
+  </svg>
+
+  <!-- Tropical bird (toucan silhouette) top-right corner -->
+  <svg style="position:absolute;top:18mm;right:12mm;width:22mm;opacity:0.22;pointer-events:none;z-index:2;" viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+    <!-- body -->
+    <ellipse cx="40" cy="42" rx="22" ry="15" fill="#1B3A1F"/>
+    <!-- head -->
+    <circle cx="58" cy="26" r="12" fill="#1B3A1F"/>
+    <!-- large beak -->
+    <path d="M65,22 Q88,20 90,26 Q88,30 70,30 Q68,28 65,26Z" fill="#C47D0E"/>
+    <path d="M65,22 Q88,20 90,26 Q88,24 68,24Z" fill="#E8961A" opacity="0.6"/>
+    <!-- eye -->
+    <circle cx="62" cy="23" r="2.5" fill="#FDF8F0"/>
+    <circle cx="62" cy="23" r="1.5" fill="#0A180C"/>
+    <!-- tail -->
+    <path d="M18,45 Q5,38 2,50 Q8,52 18,48Z" fill="#1B3A1F"/>
+    <!-- wing -->
+    <path d="M32,35 Q22,28 18,35 Q24,38 32,38Z" fill="#2D5A2D"/>
+    <!-- chest flash -->
+    <ellipse cx="48" cy="44" rx="10" ry="8" fill="#F5F0E6" opacity="0.15"/>
+  </svg>
+
+  <!-- Heliconia decoration mid-right -->
+  <svg style="position:absolute;top:70mm;right:5mm;width:20mm;opacity:0.25;pointer-events:none;z-index:1;" viewBox="0 0 70 110" xmlns="http://www.w3.org/2000/svg">
+    <path d="M35,110 Q33,72 37,42" stroke="#2D5A2D" stroke-width="4" fill="none"/>
+    <path d="M37,42 Q27,30 17,37 Q25,32 31,44 Q25,40 19,50 Q27,44 33,54 Q27,50 23,60 Q31,52 35,64Z" fill="#C47D0E" stroke="#A36010" stroke-width="0.5"/>
+    <path d="M37,42 Q47,30 57,37 Q49,32 43,44 Q49,40 55,50 Q47,44 41,54 Q47,50 51,60 Q43,52 39,64Z" fill="#E8961A" stroke="#A36010" stroke-width="0.5"/>
+    <path d="M33,70 Q23,74 27,80 M39,68 Q49,72 45,78" stroke="#3D6B40" stroke-width="1.5" fill="none"/>
+  </svg>
+
+  <!-- Fern fronds bottom-left -->
+  <svg style="position:absolute;bottom:28mm;left:12mm;width:28mm;opacity:0.2;pointer-events:none;z-index:1;" viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10,80 Q15,55 30,35" stroke="#3D6B40" stroke-width="1.5" fill="none"/>
+    <path d="M15,65 Q5,58 0,62Z" fill="#3D6B40"/>
+    <path d="M18,58 Q8,50 4,54Z" fill="#3D6B40"/>
+    <path d="M22,50 Q13,42 10,46Z" fill="#3D6B40"/>
+    <path d="M25,43 Q16,36 14,40Z" fill="#3D6B40"/>
+    <path d="M28,38 Q22,30 20,34Z" fill="#3D6B40"/>
+    <path d="M15,65 Q25,58 30,62Z" fill="#2D5A2D"/>
+    <path d="M18,58 Q28,50 32,54Z" fill="#2D5A2D"/>
+    <path d="M22,50 Q31,43 34,47Z" fill="#2D5A2D"/>
+    <path d="M25,43 Q34,37 36,41Z" fill="#2D5A2D"/>
+    <path d="M60,80 Q62,55 55,35" stroke="#3D6B40" stroke-width="1.5" fill="none"/>
+    <path d="M58,62 Q48,56 44,60Z" fill="#3D6B40"/>
+    <path d="M56,52 Q46,46 43,50Z" fill="#3D6B40"/>
+    <path d="M56,42 Q46,37 44,41Z" fill="#3D6B40"/>
+    <path d="M58,62 Q68,56 72,60Z" fill="#2D5A2D"/>
+    <path d="M56,52 Q66,46 70,50Z" fill="#2D5A2D"/>
+  </svg>
+
+  <!-- Geometric Peruvian accent top -->
+  <svg style="position:absolute;top:6mm;left:50%;transform:translateX(-50%);width:80mm;opacity:0.18;pointer-events:none;z-index:2;" viewBox="0 0 320 20" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="10" x2="320" y2="10" stroke="#C47D0E" stroke-width="0.8"/>
+    <path d="M60,2 L65,10 L60,18 M70,2 L75,10 L70,18 M80,2 L85,10 L80,18" stroke="#C47D0E" stroke-width="0.8" fill="none"/>
+    <path d="M235,2 L240,10 L235,18 M245,2 L250,10 L245,18 M255,2 L260,10 L255,18" stroke="#C47D0E" stroke-width="0.8" fill="none"/>
+    <circle cx="160" cy="10" r="4" fill="none" stroke="#C47D0E" stroke-width="0.8"/>
+    <path d="M155,10 L165,10 M160,5 L160,15" stroke="#C47D0E" stroke-width="0.6"/>
+  </svg>
+
+  <!-- Geometric Peruvian accent bottom of card -->
+  <svg style="position:absolute;bottom:27mm;left:50%;transform:translateX(-50%);width:60mm;opacity:0.15;pointer-events:none;z-index:2;" viewBox="0 0 240 16" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="8" x2="240" y2="8" stroke="#C47D0E" stroke-width="0.7"/>
+    <rect x="108" y="4" width="8" height="8" fill="none" stroke="#C47D0E" stroke-width="0.8" transform="rotate(45 112 8)"/>
+    <rect x="120" y="4" width="8" height="8" fill="none" stroke="#C47D0E" stroke-width="0.8" transform="rotate(45 124 8)"/>
+    <rect x="132" y="4" width="8" height="8" fill="none" stroke="#C47D0E" stroke-width="0.8" transform="rotate(45 136 8)"/>
   </svg>
 
   <!-- Center glass card -->
@@ -289,16 +414,52 @@ body.edit-mode [data-editable]:focus {
     <span class="portada-lodge" data-editable>LODGE</span>
     <div class="portada-rule" style="margin:10px auto;"></div>
     <span class="portada-subtitle" data-editable>Carta de Cocina &middot; 2026</span>
+    <div style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;">
+      <!-- tiny palm icon -->
+      <svg width="12" height="14" viewBox="0 0 40 50" xmlns="http://www.w3.org/2000/svg" opacity="0.7">
+        <path d="M20,50 Q19,38 20,26 Q21,14 20,6" stroke="#C47D0E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M20,6 Q12,1 4,4 Q10,2 16,8 Q10,4 5,8 Q12,4 18,10Z" fill="#C47D0E"/>
+        <path d="M20,6 Q28,1 36,4 Q30,2 24,8 Q30,4 35,8 Q28,4 22,10Z" fill="#E8961A" opacity="0.8"/>
+        <path d="M20,6 Q14,0 10,-4 Q16,4 19,8Z" fill="#C47D0E" opacity="0.8"/>
+        <path d="M20,6 Q26,0 30,-4 Q24,4 21,8Z" fill="#C47D0E" opacity="0.8"/>
+      </svg>
+      <span style="font-family:'Cormorant Garamond',serif;font-size:8pt;font-style:italic;color:rgba(196,125,14,0.85);letter-spacing:1px;">La Ciudad de las Palmeras</span>
+      <svg width="12" height="14" viewBox="0 0 40 50" xmlns="http://www.w3.org/2000/svg" opacity="0.7" style="transform:scaleX(-1)">
+        <path d="M20,50 Q19,38 20,26 Q21,14 20,6" stroke="#C47D0E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M20,6 Q12,1 4,4 Q10,2 16,8 Q10,4 5,8 Q12,4 18,10Z" fill="#C47D0E"/>
+        <path d="M20,6 Q28,1 36,4 Q30,2 24,8 Q30,4 35,8 Q28,4 22,10Z" fill="#E8961A" opacity="0.8"/>
+        <path d="M20,6 Q14,0 10,-4 Q16,4 19,8Z" fill="#C47D0E" opacity="0.8"/>
+        <path d="M20,6 Q26,0 30,-4 Q24,4 21,8Z" fill="#C47D0E" opacity="0.8"/>
+      </svg>
+    </div>
   </div>
 
   <!-- Photo buttons -->
-  <div class="hero-btns" style="position:absolute;top:8px;right:10px;display:flex;gap:6px;">
+  <div class="hero-btns">
     <button onclick="triggerPhotoChange('imgP1')" class="hero-btn">&#128247; Cambiar foto</button>
     <button onclick="openAdj('imgP1')" class="hero-btn">&#8857; Ajustar encuadre</button>
   </div>
 
   <!-- Contact strip -->
   <div class="portada-bottom">
+    <!-- Palm left -->
+    <svg style="position:absolute;left:4mm;bottom:0;width:16mm;height:24mm;opacity:0.25;pointer-events:none;" viewBox="0 0 55 85" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28,85 Q27,65 28,45 Q29,30 28,18" stroke="#4A7A30" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M28,18 Q16,10 6,14 Q14,10 22,18 Q14,12 7,16 Q16,12 24,20Z" fill="#3D7030"/>
+      <path d="M28,18 Q40,10 50,14 Q42,10 34,18 Q42,12 49,16 Q40,12 32,20Z" fill="#2D6025"/>
+      <path d="M28,18 Q18,8 11,0 Q20,12 26,18Z" fill="#4A7830"/>
+      <path d="M28,18 Q38,8 45,0 Q36,12 30,18Z" fill="#3A6828"/>
+      <path d="M28,18 Q25,4 27,0 Q27,10 28,16Z" fill="#4A8035"/>
+    </svg>
+    <!-- Palm right -->
+    <svg style="position:absolute;right:4mm;bottom:0;width:16mm;height:24mm;opacity:0.25;pointer-events:none;transform:scaleX(-1);" viewBox="0 0 55 85" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28,85 Q27,65 28,45 Q29,30 28,18" stroke="#4A7A30" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M28,18 Q16,10 6,14 Q14,10 22,18 Q14,12 7,16 Q16,12 24,20Z" fill="#3D7030"/>
+      <path d="M28,18 Q40,10 50,14 Q42,10 34,18 Q42,12 49,16 Q40,12 32,20Z" fill="#2D6025"/>
+      <path d="M28,18 Q18,8 11,0 Q20,12 26,18Z" fill="#4A7830"/>
+      <path d="M28,18 Q38,8 45,0 Q36,12 30,18Z" fill="#3A6828"/>
+      <path d="M28,18 Q25,4 27,0 Q27,10 28,16Z" fill="#4A8035"/>
+    </svg>
     <div class="portada-contact">
       <span class="portada-contact-label">WHATSAPP</span>
       <span class="portada-contact-val" data-editable>+51 975 464 923 / 464 878</span>
@@ -421,20 +582,35 @@ body.edit-mode [data-editable]:focus {
       <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Sudado de Doncella</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con arroz, patacones</div></div>
     </div>
 
-    <!-- Corner cluster R -->
-    <svg class="corner-cluster-r" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-      <path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210 M210,210 Q185,160 170,90 Q180,145 182,170 Q192,192 210,210 M210,210 Q195,155 185,80 Q190,140 192,165 Q198,190 210,210 M210,210 Q200,150 200,70 Q200,135 200,160 Q203,187 210,210 M210,210 Q205,145 215,65 Q210,130 208,158 Q207,185 210,210 M210,210 Q215,145 230,70 Q220,135 215,160 Q212,186 210,210" fill="#2D5A2D"/>
-      <path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210 M210,210 Q145,178 65,135 Q100,160 145,178 Q172,192 210,210" fill="#1B3A1F" opacity="0.8"/>
-      <path d="M210,210 Q195,180 200,145 Q210,170 210,210" fill="#3D6B40"/>
-      <path d="M210,210 Q175,190 155,160 Q160,175 175,188 Q190,200 210,210" fill="#3D6B40" opacity="0.6"/>
-      <path d="M200,210 Q185,195 175,170 Q185,180 190,195 Q195,205 200,210 M200,210 Q180,192 165,162 Q178,175 184,192 Q191,204 200,210" fill="#2D5A2D" opacity="0.5"/>
+    <!-- Corner palm R -->
+    <svg class="corner-palm-r" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- tall palm trunk growing from bottom-right -->
+      <path d="M185,260 Q180,220 183,180 Q186,140 182,100 Q179,70 183,45" stroke="#2D5A2D" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M183,45 Q155,25 125,32 Q146,24 166,38 Q146,26 130,36 Q152,28 170,42Z" fill="#2D5A2D"/>
+      <path d="M183,45 Q211,25 235,32 Q214,24 194,38 Q214,26 230,36 Q208,28 190,42Z" fill="#1B3A1F"/>
+      <path d="M183,45 Q158,14 138,0 Q162,28 178,44Z" fill="#2D5A2D"/>
+      <path d="M183,45 Q208,14 228,0 Q204,28 188,44Z" fill="#2D5A2D"/>
+      <path d="M183,45 Q174,8 177,0 Q179,20 182,40Z" fill="#3D6B40"/>
+      <!-- second shorter palm -->
+      <path d="M155,260 Q152,235 154,210 Q156,185 153,165 Q151,148 153,130" stroke="#2D5A2D" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M153,130 Q132,115 112,120 Q128,113 143,124 Q128,115 115,124 Q132,116 148,128Z" fill="#1B3A1F"/>
+      <path d="M153,130 Q174,115 194,120 Q178,113 163,124 Q178,115 191,124 Q174,116 158,128Z" fill="#2D5A2D"/>
+      <path d="M153,130 Q136,106 122,94 Q140,116 150,128Z" fill="#2D5A2D" opacity="0.7"/>
+      <path d="M153,130 Q170,106 184,94 Q166,116 156,128Z" fill="#2D5A2D" opacity="0.7"/>
+      <!-- coconuts -->
+      <circle cx="181" cy="48" r="6" fill="#1B3A1F" opacity="0.8"/>
+      <circle cx="187" cy="52" r="5" fill="#2D5A2D" opacity="0.7"/>
+      <circle cx="152" cy="133" r="4" fill="#1B3A1F" opacity="0.7"/>
     </svg>
-    <!-- Corner cluster L (mirrored) -->
-    <svg class="corner-cluster-l" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-      <g transform="scale(-1,1) translate(-220,0)">
-        <path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210 M210,210 Q185,160 170,90 Q180,145 182,170 Q192,192 210,210" fill="#2D5A2D"/>
-        <path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/>
-        <path d="M210,210 Q195,180 200,145 Q210,170 210,210" fill="#3D6B40"/>
+    <!-- Corner palm L (mirrored) -->
+    <svg class="corner-palm-l" viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+      <g transform="scale(-1,1) translate(-200,0)">
+        <path d="M185,260 Q180,220 183,180 Q186,140 182,100 Q179,70 183,45" stroke="#2D5A2D" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M183,45 Q155,25 125,32 Q146,24 166,38 Q146,26 130,36 Q152,28 170,42Z" fill="#2D5A2D"/>
+        <path d="M183,45 Q211,25 235,32 Q214,24 194,38 Q214,26 230,36 Q208,28 190,42Z" fill="#1B3A1F"/>
+        <path d="M183,45 Q158,14 138,0 Q162,28 178,44Z" fill="#2D5A2D"/>
+        <path d="M183,45 Q208,14 228,0 Q204,28 188,44Z" fill="#2D5A2D"/>
+        <path d="M183,45 Q174,8 177,0 Q179,20 182,40Z" fill="#3D6B40"/>
       </g>
     </svg>
   </div>
