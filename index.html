@@ -1466,7 +1466,7 @@ async function saveVersion() {
     });
     PHOTO_IDS.forEach(function(id) {
       localStorage.removeItem(photoPrefix + id);
-      localStorage.removeItem(adjPrefix + id);
+      // adjPrefix se conserva: así los ajustes de encuadre persisten entre guardados
     });
 
     btn.textContent = '\u2714 Publicado!';
