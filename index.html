@@ -189,13 +189,13 @@ body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-ser
 
 /* ── JUICE ROWS ── */
 .juice-header {
-  display: grid; grid-template-columns: 1fr 42px 50px; gap: 0 4px;
+  display: grid; grid-template-columns: 1fr 62px 74px; gap: 0 4px;
   margin-bottom: 2px; position: relative; z-index: 1;
 }
 .juice-header span { font-family: 'Inter', sans-serif; font-size: 7pt; color: var(--text-muted); text-align: right; }
 .juice-header span:first-child { text-align: left; }
 .juice-row {
-  display: grid; grid-template-columns: 1fr 42px 50px; gap: 0 4px;
+  display: grid; grid-template-columns: 1fr 62px 74px; gap: 0 4px;
   align-items: baseline; padding: 4px 0;
   border-bottom: 1px solid rgba(196,125,14,0.14); position: relative; z-index: 1;
 }
@@ -420,15 +420,6 @@ body.edit-mode [data-editable]:focus {
       <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Salchipapa Regional</span><span class="dish-price" data-editable>S/ 28</span></div><div class="dish-desc" data-editable>tortilla de cecina y chorizo</div></div>
       <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Salchipapa Simple</span><span class="dish-price" data-editable>S/ 12</span></div></div>
       <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Arroz a la Cubana</span><span class="dish-price" data-editable>S/ 12</span></div></div>
-      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="11" rx="6" ry="3" transform="rotate(25 100 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="200" cy="3" rx="7" ry="3.5" transform="rotate(-20 200 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="11" rx="6" ry="3" transform="rotate(25 300 11)" fill="#3D6B40" opacity="0.6"/></svg>
-      <div class="sub-head">
-        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M15,12 Q18,8 22,8 Q20,12 22,16 Q18,16 15,12Z" fill="var(--deep-green)"/><ellipse cx="10" cy="12" rx="7" ry="4.5" fill="var(--deep-green)"/><circle cx="5" cy="11" r="1" fill="var(--parch-lt)"/><path d="M8,9 Q10,7 12,9 M8,15 Q10,17 12,15" stroke="var(--leaf)" stroke-width="0.8" fill="none" opacity="0.6"/></svg></span>
-        <span class="sub-label" data-editable>PAICHE</span>
-        <div class="sub-rule"></div>
-      </div>
-      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Paiche a la Plancha</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, patac&oacute;n o maduro frito</div></div>
-      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chicharr&oacute;n de Paiche</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, patac&oacute;n o maduro frito</div></div>
-      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Sudado de Paiche</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con arroz, patacones</div></div>
     </div>
     <!-- RIGHT -->
     <div class="col">
@@ -449,6 +440,15 @@ body.edit-mode [data-editable]:focus {
       <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Doncella a la Plancha</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, madurito frito, patacones</div></div>
       <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chicharr&oacute;n de Doncella</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, madurito frito, patacones</div></div>
       <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Sudado de Doncella</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con arroz, patacones</div></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="11" rx="6" ry="3" transform="rotate(25 100 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="200" cy="3" rx="7" ry="3.5" transform="rotate(-20 200 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="11" rx="6" ry="3" transform="rotate(25 300 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M15,12 Q18,8 22,8 Q20,12 22,16 Q18,16 15,12Z" fill="var(--deep-green)"/><ellipse cx="10" cy="12" rx="7" ry="4.5" fill="var(--deep-green)"/><circle cx="5" cy="11" r="1" fill="var(--parch-lt)"/><path d="M8,9 Q10,7 12,9 M8,15 Q10,17 12,15" stroke="var(--leaf)" stroke-width="0.8" fill="none" opacity="0.6"/></svg></span>
+        <span class="sub-label" data-editable>PAICHE</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Paiche a la Plancha</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, patac&oacute;n o maduro frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chicharr&oacute;n de Paiche</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, patac&oacute;n o maduro frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Sudado de Paiche</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con arroz, patacones</div></div>
     </div>
 
     <!-- Corner palm R -->
@@ -603,7 +603,7 @@ body.edit-mode [data-editable]:focus {
   </div>
   <svg class="vine-border" viewBox="0 0 20 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M10,0 Q8,20 12,40 Q14,60 10,80 Q6,100 10,120 Q14,140 10,160 Q6,180 10,200 Q14,220 10,240 Q6,260 10,280 Q14,300 10,320 Q6,340 10,360 Q14,380 10,400" stroke="#2D5A2D" stroke-width="1.5" fill="none"/><path d="M10,20 Q2,16 0,20 Q2,24 10,20Z" fill="#3D6B40"/><path d="M10,40 Q18,36 20,40 Q18,44 10,40Z" fill="#3D6B40"/><path d="M10,60 Q2,56 0,60 Q2,64 10,60Z" fill="#3D6B40"/><path d="M10,80 Q18,76 20,80 Q18,84 10,80Z" fill="#3D6B40"/><path d="M10,100 Q2,96 0,100 Q2,104 10,100Z" fill="#3D6B40"/><path d="M10,120 Q18,116 20,120 Q18,124 10,120Z" fill="#3D6B40"/><path d="M10,140 Q2,136 0,140 Q2,144 10,140Z" fill="#3D6B40"/><path d="M10,160 Q18,156 20,160 Q18,164 10,160Z" fill="#3D6B40"/><path d="M10,180 Q2,176 0,180 Q2,184 10,180Z" fill="#3D6B40"/><path d="M10,200 Q18,196 20,200 Q18,204 10,200Z" fill="#3D6B40"/><path d="M10,220 Q2,216 0,220 Q2,224 10,220Z" fill="#3D6B40"/><path d="M10,240 Q18,236 20,240 Q18,244 10,240Z" fill="#3D6B40"/><path d="M10,260 Q2,256 0,260 Q2,264 10,260Z" fill="#3D6B40"/><path d="M10,280 Q18,276 20,280 Q18,284 10,280Z" fill="#3D6B40"/><circle cx="10" cy="50" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="130" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="210" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="290" r="2" fill="#2D5A2D" opacity="0.5"/></svg>
   <!-- ★ BIJAO · Calathea lutea · P3 -->
-  <svg style="position:absolute;right:0;bottom:22mm;width:52mm;opacity:0.13;pointer-events:none;z-index:0;" viewBox="0 0 148 122" xmlns="http://www.w3.org/2000/svg" stroke="#1B3A1F" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <svg style="position:absolute;right:0;bottom:22mm;width:52mm;opacity:0.13;pointer-events:none;z-index:0;" viewBox="-2 0 152 148" xmlns="http://www.w3.org/2000/svg" stroke="#1B3A1F" stroke-linecap="round" stroke-linejoin="round" fill="none">
     <path d="M22,112 Q12,88 14,65 Q17,42 32,24 Q50,6 74,2 Q98,0 114,14 Q132,28 136,54 Q140,78 128,98 Q114,118 88,124 Q62,130 40,124 Q30,120 22,112Z" stroke-width="2.8"/>
     <path d="M24,112 Q52,76 76,48 Q92,28 114,14" stroke-width="3.2"/>
     <path d="M64,28 Q82,26 98,28 Q110,30 120,28" stroke-width="1.3" opacity="0.85"/><path d="M54,44 Q72,42 92,44 Q108,44 122,42" stroke-width="1.3" opacity="0.85"/><path d="M46,60 Q64,58 82,60 Q100,60 118,58" stroke-width="1.3" opacity="0.85"/><path d="M38,76 Q56,74 76,76 Q96,76 116,74" stroke-width="1.3" opacity="0.85"/><path d="M32,92 Q50,90 70,92 Q90,92 112,88" stroke-width="1.3" opacity="0.85"/>
