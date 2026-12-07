@@ -110,6 +110,8 @@ body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-ser
   overflow: hidden;
   position: relative;
   z-index: 1;
+  zoom: var(--pg-zoom, 1);
+  transform-origin: top left;
 }
 .col { position: relative; z-index: 1; overflow: hidden; }
 
@@ -1228,7 +1230,36 @@ document.addEventListener('input', function(e) {
   if (!el) return;
   var idx = Array.from(document.querySelectorAll('[data-editable]')).indexOf(el);
   if (idx >= 0) { try { localStorage.setItem(STORAGE_PREFIX + idx, el.innerHTML); } catch(err) {} }
+  // Re-evaluar ajuste automático tras edición
+  clearTimeout(window._afTimer);
+  window._afTimer = setTimeout(autoFitPages, 500);
 });
+
+// ── AUTO-FIT: ajusta zoom por página cuando el contenido desborda ──
+function autoFitPages() {
+  document.querySelectorAll('.page:not(.portada)').forEach(function(page) {
+    // Reiniciar zoom para medir tamaño natural
+    page.style.removeProperty('--pg-zoom');
+  });
+  // Forzar reflow antes de leer dimensiones
+  document.body.offsetHeight;
+  document.querySelectorAll('.page:not(.portada)').forEach(function(page) {
+    var grid = page.querySelector('.content-grid');
+    if (!grid) return;
+    var cols = Array.from(grid.querySelectorAll(':scope > .col'));
+    if (!cols.length) return;
+    var availH = cols[0].clientHeight;
+    if (availH <= 0) return;
+    var maxH = Math.max.apply(null, cols.map(function(c) { return c.scrollHeight; }));
+    if (maxH <= availH + 4) return; // sin desborde
+    // Calcular zoom necesario (mín. 70%)
+    var z = Math.max(0.70, Math.floor((availH / maxH) * 100) / 100);
+    page.style.setProperty('--pg-zoom', String(z));
+  });
+}
+
+// Ejecutar al cargar (doble rAF para asegurar layout completo)
+requestAnimationFrame(function() { requestAnimationFrame(autoFitPages); });
 
 function triggerPhotoChange(imgId) {
   currentPhotoTarget = imgId;
