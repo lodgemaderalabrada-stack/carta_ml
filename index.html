@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta de Cocina · Madera Labrada Lodge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parchment:  #EDE5D0;
+  --parch-lt:   #F5F0E6;
+  --deep-green: #1B3A1F;
+  --mid-green:  #2D5A2D;
+  --leaf:       #3D6B40;
+  --gold:       #C47D0E;
+  --gold-lt:    #E8961A;
+  --bark:       #6B4423;
+  --cream:      #FDF8F0;
+  --text:       #1C1612;
+  --text-mid:   #4A3F35;
+  --text-muted: #7A6E62;
+  --rule:       rgba(196,125,14,0.3);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-serif; }
+
+/* ── PAGE ── */
+.page {
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--parchment);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cpath d='M150,280 Q80,200 60,100 Q90,160 150,280 M150,280 Q100,180 120,60 Q130,150 150,280 M150,280 Q200,180 180,60 Q170,150 150,280 M150,280 Q220,200 240,100 Q210,160 150,280' fill='none' stroke='%232D5A2D' stroke-width='1.5' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-position: center;
+  margin: 20px auto;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.25);
+}
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold-lt) 50%, var(--gold) 85%, transparent);
+  z-index: 10;
+}
+
+/* ── TOP BAR ── */
+.page-topbar {
+  height: 10mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 11mm;
+  position: relative;
+  z-index: 2;
+}
+.topbar-logo { font-family: 'Cinzel', serif; font-size: 6.5pt; color: var(--deep-green); letter-spacing: 2.5px; }
+.topbar-page { font-family: 'Inter', sans-serif; font-size: 7pt; color: var(--text-muted); letter-spacing: 0.5px; }
+
+/* ── HERO ── */
+.hero-wrap { position: relative; height: 78mm; overflow: hidden; }
+.hero-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%; transition: transform 0.3s;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(27,58,31,0.90) 0%, rgba(27,58,31,0.4) 50%, rgba(0,0,0,0.1) 100%);
+}
+.hero-btns {
+  position: absolute; top: 8px; right: 10px;
+  display: flex; gap: 6px; opacity: 0; transition: opacity 0.2s;
+}
+.hero-wrap:hover .hero-btns { opacity: 1; }
+.hero-btn {
+  font-family: 'Inter', sans-serif; font-size: 9px; padding: 4px 10px;
+  background: rgba(27,58,31,0.88); border: 1px solid rgba(196,125,14,0.5);
+  color: #E8961A; border-radius: 4px; cursor: pointer; letter-spacing: 0.3px;
+}
+.hero-title-block {
+  position: absolute; bottom: 11mm; left: 11mm;
+  display: flex; flex-direction: column; gap: 5px; z-index: 2;
+}
+.hero-icon { width: 26px; height: 26px; opacity: 0.9; }
+.hero-section-name {
+  font-family: 'Cinzel', serif; font-size: 24pt; font-weight: 700;
+  color: #FDF8F0; line-height: 1; text-shadow: 0 2px 12px rgba(0,0,0,0.5); letter-spacing: 2px;
+}
+.hero-rule { width: 50px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); margin-top: 2px; }
+
+/* ── HELICONIA HERO DECO ── */
+.deco-heliconia-hero {
+  position: absolute; top: 6mm; right: 12mm;
+  width: 25mm; height: 35mm; opacity: 0.82; pointer-events: none; z-index: 1;
+}
+
+/* ── CONTENT GRID ── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+  padding: 6mm 11mm 0 18mm;
+  height: calc(297mm - 3px - 10mm - 78mm - 9mm);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.col { position: relative; z-index: 1; overflow: hidden; }
+
+/* ── VINE BORDER ── */
+.vine-border {
+  position: absolute;
+  left: 5mm; top: calc(10mm + 78mm + 5mm); bottom: 9mm;
+  width: 7mm; opacity: 0.18; pointer-events: none; z-index: 0;
+}
+
+/* ── CORNER CLUSTERS ── */
+.corner-cluster-r {
+  position: absolute; bottom: 0; right: 0;
+  width: 65mm; height: 65mm; opacity: 0.14; pointer-events: none; z-index: 0;
+}
+.corner-cluster-l {
+  position: absolute; bottom: 0; left: 0;
+  width: 45mm; height: 45mm; opacity: 0.08; pointer-events: none; z-index: 0;
+}
+
+/* ── FOOTER ── */
+.page-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 9mm; border-top: 1.5px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Inter', sans-serif; font-size: 6.5pt;
+  color: var(--text-muted); letter-spacing: 0.3px; z-index: 2;
+}
+
+/* ── SUB HEAD ── */
+.sub-head {
+  display: flex; align-items: center; gap: 7px;
+  margin: 10px 0 5px; position: relative; z-index: 1;
+}
+.sub-icon { width: 18px; height: 18px; flex-shrink: 0; }
+.sub-label {
+  font-family: 'Cinzel', serif; font-size: 8pt; font-weight: 700;
+  color: var(--deep-green); letter-spacing: 1.5px; white-space: nowrap;
+}
+.sub-rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--mid-green) 0%, transparent 100%); opacity: 0.45; }
+
+/* ── VINE DIVIDER ── */
+.vine-div { width: 100%; height: 14px; opacity: 0.35; display: block; margin: 3px 0; }
+
+/* ── DISH ── */
+.dish { padding: 5px 0; border-bottom: 1px solid rgba(196,125,14,0.14); position: relative; z-index: 1; }
+.dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.dish-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 12.5pt; font-weight: 600;
+  color: var(--text); flex: 1; line-height: 1.25;
+}
+.dish-price {
+  font-family: 'Inter', sans-serif; font-size: 15pt; font-weight: 700;
+  color: var(--gold); white-space: nowrap; flex-shrink: 0;
+}
+.dish-desc {
+  font-family: 'Inter', sans-serif; font-size: 9.5pt;
+  color: var(--text-muted); line-height: 1.4; margin-top: 2px;
+}
+.badge {
+  font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 700;
+  background: var(--gold); color: #fff; padding: 2px 6px;
+  border-radius: 3px; vertical-align: middle; margin-left: 6px;
+}
+
+/* ── JUICE ROWS ── */
+.juice-header {
+  display: grid; grid-template-columns: 1fr 42px 50px; gap: 0 4px;
+  margin-bottom: 2px; position: relative; z-index: 1;
+}
+.juice-header span { font-family: 'Inter', sans-serif; font-size: 7pt; color: var(--text-muted); text-align: right; }
+.juice-header span:first-child { text-align: left; }
+.juice-row {
+  display: grid; grid-template-columns: 1fr 42px 50px; gap: 0 4px;
+  align-items: baseline; padding: 4px 0;
+  border-bottom: 1px solid rgba(196,125,14,0.14); position: relative; z-index: 1;
+}
+.juice-name { font-family: 'Cormorant Garamond', serif; font-size: 12.5pt; font-weight: 600; color: var(--text); }
+.juice-sm { font-family: 'Inter', sans-serif; font-size: 10pt; color: var(--text-muted); text-align: right; }
+.juice-lg { font-family: 'Inter', sans-serif; font-size: 14pt; font-weight: 700; color: var(--gold); text-align: right; }
+
+/* ── EDIT MODE ── */
+body.edit-mode [data-editable]:hover,
+body.edit-mode [data-editable]:focus {
+  outline: 1.5px dashed var(--gold);
+  outline-offset: 2px;
+  background: rgba(196,125,14,0.06);
+  border-radius: 2px;
+  cursor: text;
+}
+
+/* ── PORTADA ── */
+.portada { background: #0A180C; }
+.portada-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,24,12,0.95) 0%, rgba(10,24,12,0.55) 35%, rgba(10,24,12,0.15) 100%);
+  pointer-events: none;
+}
+.portada-center-card {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%);
+  text-align: center; padding: 16mm 20mm;
+  background: rgba(27,58,31,0.4); backdrop-filter: blur(10px);
+  border: 1px solid rgba(212,160,48,0.4); border-radius: 4px; min-width: 140mm;
+}
+.portada-label {
+  font-family: 'Cinzel', serif; font-size: 8pt; color: var(--gold);
+  letter-spacing: 5px; display: block;
+}
+.portada-rule { width: 50px; height: 1.5px; background: var(--gold); margin: 8px auto; }
+.portada-name {
+  font-family: 'Cinzel', serif; font-size: 42pt; font-weight: 700;
+  color: #FDF8F0; line-height: 1.1; display: block;
+}
+.portada-lodge {
+  font-family: 'Cinzel', serif; font-size: 13pt; font-weight: 400;
+  color: var(--gold-lt); letter-spacing: 7px; display: block; margin-top: 4px;
+}
+.portada-subtitle {
+  font-family: 'Cormorant Garamond', serif; font-size: 15pt;
+  font-style: italic; color: rgba(253,248,240,0.8); display: block; margin-top: 6px;
+}
+.portada-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 26mm; background: rgba(10,24,12,0.9);
+  display: flex; align-items: center; justify-content: center; gap: 32px;
+}
+.portada-contact { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.portada-contact-label { font-family: 'Cinzel', serif; font-size: 6pt; color: var(--gold); letter-spacing: 1px; }
+.portada-contact-val { font-family: 'Inter', sans-serif; font-size: 9pt; color: var(--cream); }
+.portada-sep { width: 1px; height: 20px; background: rgba(196,125,14,0.4); }
+
+/* ── PRINT ── */
+@media print {
+  body { margin: 0; padding: 0; background: white; }
+  #toolbar, #adj-panel, .hero-btns { display: none !important; }
+  .page { margin: 0 !important; box-shadow: none !important; break-after: page; page-break-after: always; }
+  .page:last-of-type { break-after: auto; page-break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@page { size: A4 portrait; margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ══ TOOLBAR ══ -->
+<div id="toolbar" style="position:fixed;top:16px;right:16px;z-index:9999;display:flex;gap:8px;align-items:center;
+  background:rgba(27,58,31,0.96);backdrop-filter:blur(14px);border:1px solid rgba(196,125,14,0.4);
+  border-radius:8px;padding:8px 14px;box-shadow:0 4px 24px rgba(0,0,0,0.4);">
+  <span style="font-family:'Cinzel';font-size:9px;color:var(--gold-lt);letter-spacing:1.5px;margin-right:4px;">MADERA LABRADA</span>
+  <button id="btn-edit" onclick="toggleEdit()" style="font-family:'Inter';font-size:11px;padding:5px 12px;border-radius:5px;cursor:pointer;border:1px solid rgba(196,125,14,0.4);background:rgba(196,125,14,0.15);color:#F5F0E6;transition:all 0.2s;">&#9999;&#xFE0E; Editar</button>
+  <button id="btnSave" onclick="saveVersion()" style="font-family:'Inter';font-size:11px;padding:5px 12px;border-radius:5px;cursor:pointer;border:1px solid rgba(46,204,113,0.5);background:rgba(46,204,113,0.15);color:#F5F0E6;transition:all 0.2s;">&#128190; Guardar</button>
+  <button onclick="window.print()" style="font-family:'Inter';font-size:11px;padding:5px 12px;border-radius:5px;cursor:pointer;border:1px solid rgba(196,125,14,0.4);background:rgba(196,125,14,0.15);color:#F5F0E6;transition:all 0.2s;">&#128438; Imprimir</button>
+</div>
+
+<input type="file" id="photoFileInput" accept="image/*" style="display:none" onchange="handlePhotoFile(this)">
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 1 — PORTADA
+══════════════════════════════════════════════════════════ -->
+<div class="page portada" style="position:relative;overflow:hidden;">
+  <img id="imgP1" class="hero-img" src="./fotos/cover_noche.jpg" alt="Madera Labrada Lodge">
+  <div class="portada-gradient"></div>
+
+  <!-- Large leaf cluster bottom-right -->
+  <svg style="position:absolute;bottom:30mm;right:0;width:80mm;opacity:0.2;pointer-events:none;" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+    <path d="M220,270 Q160,200 80,80 Q130,170 220,270 M220,270 Q180,190 120,60 Q165,175 220,270 M220,270 Q200,180 170,55 Q200,185 220,270 M220,270 Q240,185 260,70 Q245,185 220,270 M220,270 Q255,195 275,90 Q252,195 220,270" fill="#2D5A2D"/>
+    <path d="M160,280 Q60,230 10,120 Q40,160 90,180 Q120,195 160,280 M160,280 Q70,220 25,110 Q55,155 95,175 Q125,190 160,280" fill="#1B3A1F" opacity="0.8"/>
+    <path d="M200,280 Q180,240 195,180 Q220,220 200,280 M200,280 Q205,245 185,185 Q195,220 200,280" fill="#3D6B40" opacity="0.7"/>
+    <path d="M240,280 Q200,230 140,110 Q175,185 240,280 M240,280 Q220,225 170,105 Q205,185 240,280" fill="#2D5A2D" opacity="0.6"/>
+    <!-- fern fronds -->
+    <path d="M250,275 Q240,255 230,240 Q245,250 250,275 M250,275 Q255,250 260,230 Q255,255 250,275" fill="#3D6B40" opacity="0.5"/>
+  </svg>
+
+  <!-- Center glass card -->
+  <div class="portada-center-card">
+    <span class="portada-label" data-editable>RESTAURANTE</span>
+    <div class="portada-rule"></div>
+    <span class="portada-name" data-editable>MADERA<br>LABRADA</span>
+    <span class="portada-lodge" data-editable>LODGE</span>
+    <div class="portada-rule" style="margin:10px auto;"></div>
+    <span class="portada-subtitle" data-editable>Carta de Cocina &middot; 2026</span>
+  </div>
+
+  <!-- Photo buttons -->
+  <div class="hero-btns" style="position:absolute;top:8px;right:10px;display:flex;gap:6px;">
+    <button onclick="triggerPhotoChange('imgP1')" class="hero-btn">&#128247; Cambiar foto</button>
+    <button onclick="openAdj('imgP1')" class="hero-btn">&#8857; Ajustar encuadre</button>
+  </div>
+
+  <!-- Contact strip -->
+  <div class="portada-bottom">
+    <div class="portada-contact">
+      <span class="portada-contact-label">WHATSAPP</span>
+      <span class="portada-contact-val" data-editable>+51 975 464 923 / 464 878</span>
+    </div>
+    <div class="portada-sep"></div>
+    <div class="portada-contact">
+      <span class="portada-contact-label">CORREO</span>
+      <span class="portada-contact-val" data-editable>maderalabrada@hotmail.com</span>
+    </div>
+    <div class="portada-sep"></div>
+    <div class="portada-contact">
+      <span class="portada-contact-label">WEB</span>
+      <span class="portada-contact-val" data-editable>maderalabradalodge.com</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SHARED SVG SNIPPETS (used as inline per page)
+     Corner cluster R, Corner cluster L, Vine border, Vine div,
+     Heliconia hero — all inlined per page below
+══════════════════════════════════════════════════════════ -->
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 2 — REGIONALES
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <!-- watermark via CSS background-image on .page -->
+
+  <!-- top bar -->
+  <div class="page-topbar">
+    <span class="topbar-logo" data-editable>MADERA LABRADA LODGE</span>
+    <span class="topbar-page">CARTA 2026 &middot; P&aacute;g 2</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero-wrap" id="heroP2">
+    <img id="imgP2" class="hero-img" src="./fotos/regionales_chacarero.jpg" alt="Regionales">
+    <div class="hero-overlay"></div>
+    <!-- Heliconia top-right -->
+    <div class="deco-heliconia-hero" aria-hidden="true">
+      <svg viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <path d="M40,110 Q38,70 42,40" stroke="#2D5A2D" stroke-width="3" fill="none"/>
+        <path d="M42,40 Q32,28 22,35 Q30,30 36,42 Q30,38 24,48 Q32,42 38,52 Q32,48 28,58 Q36,50 40,62Z" fill="#D94B2B" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M42,40 Q52,28 62,35 Q54,30 48,42 Q54,38 60,48 Q52,42 46,52 Q52,48 56,58 Q48,50 44,62Z" fill="#C13A20" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M22,35 Q18,33 20,38Z" fill="#8FB520"/>
+        <path d="M62,35 Q66,33 64,38Z" fill="#8FB520"/>
+        <path d="M28,58 Q24,56 26,61Z" fill="#8FB520"/>
+        <path d="M56,58 Q60,56 58,61Z" fill="#8FB520"/>
+        <path d="M38,70 Q28,74 32,80 M44,68 Q54,72 50,78" stroke="#3D6B40" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <!-- buttons -->
+    <div class="hero-btns">
+      <button onclick="triggerPhotoChange('imgP2')" class="hero-btn">&#128247; Cambiar foto</button>
+      <button onclick="openAdj('imgP2')" class="hero-btn">&#8857; Ajustar encuadre</button>
+    </div>
+    <!-- title -->
+    <div class="hero-title-block">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+          <path d="M12,22 Q12,14 8,10 Q4,6 6,4 Q10,3 14,7 Q17,10 16,14 Q15,17 12,22Z" fill="rgba(255,255,255,0.9)"/>
+          <path d="M12,22 Q12,14 16,10 Q20,6 18,4 Q14,3 10,7 Q7,10 8,14 Q9,17 12,22Z" fill="rgba(255,255,255,0.7)"/>
+          <line x1="12" y1="22" x2="12" y2="10" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div class="hero-section-name" data-editable>REGIONALES</div>
+      <div class="hero-rule"></div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-grid">
+    <!-- LEFT -->
+    <div class="col">
+      <!-- vine divider before first sub-head -->
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="200" cy="11" rx="6" ry="3" transform="rotate(20 200 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M5,14 Q3,12 4,10 Q5,8 7,9 L18,6 Q20,5 21,7 Q22,9 20,10 L9,13 Q7,14 5,14Z" fill="#6B4423" stroke="#3D2B1F" stroke-width="0.5"/><line x1="9" y1="12.5" x2="11" y2="8.5" stroke="#3D2B1F" stroke-width="0.5" opacity="0.6"/><line x1="13" y1="11.5" x2="15" y2="7.5" stroke="#3D2B1F" stroke-width="0.5" opacity="0.6"/><circle cx="6" cy="13" r="1.5" fill="#8B5A30"/><circle cx="19" cy="7" r="1.5" fill="#8B5A30"/></svg></span>
+        <span class="sub-label" data-editable>CECINA Y CHORIZO</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Mixto Cecina y Chorizo</span><span class="dish-price" data-editable>S/ 40</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, maduro frito, patacones y ensalada</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>2 Cecinas</span><span class="dish-price" data-editable>S/ 32</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, maduro frito, patacones y ensalada</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>2 Chorizos</span><span class="dish-price" data-editable>S/ 28</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, maduro frito, patacones y ensalada</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chacarero <span class="badge">FIRMA</span></span><span class="dish-price" data-editable>S/ 60</span></div><div class="dish-desc" data-editable>pollo, cecina, chorizo, tacacho, patacones, maduro frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chaufa Regional</span><span class="dish-price" data-editable>S/ 30</span></div><div class="dish-desc" data-editable>con trocitos de cecina, chorizo y maduro frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Salchipapa Regional</span><span class="dish-price" data-editable>S/ 28</span></div><div class="dish-desc" data-editable>tortilla de cecina y chorizo</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Salchipapa Simple</span><span class="dish-price" data-editable>S/ 12</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Arroz a la Cubana</span><span class="dish-price" data-editable>S/ 12</span></div></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="11" rx="6" ry="3" transform="rotate(25 100 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="200" cy="3" rx="7" ry="3.5" transform="rotate(-20 200 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="11" rx="6" ry="3" transform="rotate(25 300 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M15,12 Q18,8 22,8 Q20,12 22,16 Q18,16 15,12Z" fill="var(--deep-green)"/><ellipse cx="10" cy="12" rx="7" ry="4.5" fill="var(--deep-green)"/><circle cx="5" cy="11" r="1" fill="var(--parch-lt)"/><path d="M8,9 Q10,7 12,9 M8,15 Q10,17 12,15" stroke="var(--leaf)" stroke-width="0.8" fill="none" opacity="0.6"/></svg></span>
+        <span class="sub-label" data-editable>PAICHE</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Paiche a la Plancha</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, patac&oacute;n o maduro frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chicharr&oacute;n de Paiche</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, patac&oacute;n o maduro frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Sudado de Paiche</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con arroz, patacones</div></div>
+    </div>
+    <!-- RIGHT -->
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="150" cy="3" rx="7" ry="3.5" transform="rotate(-25 150 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="11" rx="6" ry="3" transform="rotate(20 300 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M15,12 Q18,8 22,8 Q20,12 22,16 Q18,16 15,12Z" fill="var(--deep-green)"/><ellipse cx="10" cy="12" rx="7" ry="4.5" fill="var(--deep-green)"/><circle cx="5" cy="11" r="1" fill="var(--parch-lt)"/></svg></span>
+        <span class="sub-label" data-editable>TILAPIA</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Tilapia Frita</span><span class="dish-price" data-editable>S/ 30</span></div><div class="dish-desc" data-editable>con patacones, pl&aacute;tano frito, maduro frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Sudado de Tilapia</span><span class="dish-price" data-editable>S/ 30</span></div><div class="dish-desc" data-editable>con arroz, patacones</div></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="11" rx="6" ry="3" transform="rotate(25 100 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="250" cy="3" rx="7" ry="3.5" transform="rotate(-20 250 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M15,12 Q18,8 22,8 Q20,12 22,16 Q18,16 15,12Z" fill="var(--deep-green)"/><ellipse cx="10" cy="12" rx="7" ry="4.5" fill="var(--deep-green)"/><circle cx="5" cy="11" r="1" fill="var(--parch-lt)"/><path d="M6,8.5 Q4,7 5,10Z" fill="var(--mid-green)"/></svg></span>
+        <span class="sub-label" data-editable>DONCELLA</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Doncella a la Plancha</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, madurito frito, patacones</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chicharr&oacute;n de Doncella</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con pl&aacute;tano frito, madurito frito, patacones</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Sudado de Doncella</span><span class="dish-price" data-editable>S/ 45</span></div><div class="dish-desc" data-editable>con arroz, patacones</div></div>
+    </div>
+
+    <!-- Corner cluster R -->
+    <svg class="corner-cluster-r" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210 M210,210 Q185,160 170,90 Q180,145 182,170 Q192,192 210,210 M210,210 Q195,155 185,80 Q190,140 192,165 Q198,190 210,210 M210,210 Q200,150 200,70 Q200,135 200,160 Q203,187 210,210 M210,210 Q205,145 215,65 Q210,130 208,158 Q207,185 210,210 M210,210 Q215,145 230,70 Q220,135 215,160 Q212,186 210,210" fill="#2D5A2D"/>
+      <path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210 M210,210 Q145,178 65,135 Q100,160 145,178 Q172,192 210,210" fill="#1B3A1F" opacity="0.8"/>
+      <path d="M210,210 Q195,180 200,145 Q210,170 210,210" fill="#3D6B40"/>
+      <path d="M210,210 Q175,190 155,160 Q160,175 175,188 Q190,200 210,210" fill="#3D6B40" opacity="0.6"/>
+      <path d="M200,210 Q185,195 175,170 Q185,180 190,195 Q195,205 200,210 M200,210 Q180,192 165,162 Q178,175 184,192 Q191,204 200,210" fill="#2D5A2D" opacity="0.5"/>
+    </svg>
+    <!-- Corner cluster L (mirrored) -->
+    <svg class="corner-cluster-l" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <g transform="scale(-1,1) translate(-220,0)">
+        <path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210 M210,210 Q185,160 170,90 Q180,145 182,170 Q192,192 210,210" fill="#2D5A2D"/>
+        <path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/>
+        <path d="M210,210 Q195,180 200,145 Q210,170 210,210" fill="#3D6B40"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Vine border left -->
+  <svg class="vine-border" viewBox="0 0 20 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M10,0 Q8,20 12,40 Q14,60 10,80 Q6,100 10,120 Q14,140 10,160 Q6,180 10,200 Q14,220 10,240 Q6,260 10,280 Q14,300 10,320 Q6,340 10,360 Q14,380 10,400" stroke="#2D5A2D" stroke-width="1.5" fill="none"/>
+    <path d="M10,20 Q2,16 0,20 Q2,24 10,20Z" fill="#3D6B40"/>
+    <path d="M10,40 Q18,36 20,40 Q18,44 10,40Z" fill="#3D6B40"/>
+    <path d="M10,60 Q2,56 0,60 Q2,64 10,60Z" fill="#3D6B40"/>
+    <path d="M10,80 Q18,76 20,80 Q18,84 10,80Z" fill="#3D6B40"/>
+    <path d="M10,100 Q2,96 0,100 Q2,104 10,100Z" fill="#3D6B40"/>
+    <path d="M10,120 Q18,116 20,120 Q18,124 10,120Z" fill="#3D6B40"/>
+    <path d="M10,140 Q2,136 0,140 Q2,144 10,140Z" fill="#3D6B40"/>
+    <path d="M10,160 Q18,156 20,160 Q18,164 10,160Z" fill="#3D6B40"/>
+    <path d="M10,180 Q2,176 0,180 Q2,184 10,180Z" fill="#3D6B40"/>
+    <path d="M10,200 Q18,196 20,200 Q18,204 10,200Z" fill="#3D6B40"/>
+    <path d="M10,220 Q2,216 0,220 Q2,224 10,220Z" fill="#3D6B40"/>
+    <path d="M10,240 Q18,236 20,240 Q18,244 10,240Z" fill="#3D6B40"/>
+    <path d="M10,260 Q2,256 0,260 Q2,264 10,260Z" fill="#3D6B40"/>
+    <path d="M10,280 Q18,276 20,280 Q18,284 10,280Z" fill="#3D6B40"/>
+    <path d="M10,300 Q2,296 0,300 Q2,304 10,300Z" fill="#3D6B40"/>
+    <path d="M10,320 Q18,316 20,320 Q18,324 10,320Z" fill="#3D6B40"/>
+    <path d="M10,340 Q2,336 0,340 Q2,344 10,340Z" fill="#3D6B40"/>
+    <path d="M10,360 Q18,356 20,360 Q18,364 10,360Z" fill="#3D6B40"/>
+    <circle cx="10" cy="30" r="2" fill="#2D5A2D" opacity="0.5"/>
+    <circle cx="10" cy="70" r="2" fill="#2D5A2D" opacity="0.5"/>
+    <circle cx="10" cy="110" r="2" fill="#2D5A2D" opacity="0.5"/>
+    <circle cx="10" cy="150" r="2" fill="#2D5A2D" opacity="0.5"/>
+    <circle cx="10" cy="190" r="2" fill="#2D5A2D" opacity="0.5"/>
+    <circle cx="10" cy="230" r="2" fill="#2D5A2D" opacity="0.5"/>
+    <circle cx="10" cy="270" r="2" fill="#2D5A2D" opacity="0.5"/>
+    <circle cx="10" cy="310" r="2" fill="#2D5A2D" opacity="0.5"/>
+    <circle cx="10" cy="350" r="2" fill="#2D5A2D" opacity="0.5"/>
+  </svg>
+
+  <div class="page-footer">maderalabradalodge.com &middot; +51 975 464 923 / 464 878 &middot; maderalabrada@hotmail.com</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 3 — CARNES & AVES
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-topbar">
+    <span class="topbar-logo" data-editable>MADERA LABRADA LODGE</span>
+    <span class="topbar-page">CARTA 2026 &middot; P&aacute;g 3</span>
+  </div>
+  <div class="hero-wrap" id="heroP3">
+    <img id="imgP3" class="hero-img" src="./fotos/carnes_tallarin.jpg" alt="Carnes y Aves">
+    <div class="hero-overlay"></div>
+    <div class="deco-heliconia-hero" aria-hidden="true">
+      <svg viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <path d="M40,110 Q38,70 42,40" stroke="#2D5A2D" stroke-width="3" fill="none"/>
+        <path d="M42,40 Q32,28 22,35 Q30,30 36,42 Q30,38 24,48 Q32,42 38,52 Q32,48 28,58 Q36,50 40,62Z" fill="#D94B2B" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M42,40 Q52,28 62,35 Q54,30 48,42 Q54,38 60,48 Q52,42 46,52 Q52,48 56,58 Q48,50 44,62Z" fill="#C13A20" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M22,35 Q18,33 20,38Z" fill="#8FB520"/>
+        <path d="M62,35 Q66,33 64,38Z" fill="#8FB520"/>
+        <path d="M38,70 Q28,74 32,80 M44,68 Q54,72 50,78" stroke="#3D6B40" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="hero-btns">
+      <button onclick="triggerPhotoChange('imgP3')" class="hero-btn">&#128247; Cambiar foto</button>
+      <button onclick="openAdj('imgP3')" class="hero-btn">&#8857; Ajustar encuadre</button>
+    </div>
+    <div class="hero-title-block">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+          <path d="M14,4 Q18,3 19,7 Q20,11 16,14 Q14,15 12,14 L8,18 Q7,20 5,19 Q4,17 6,16 L10,12 Q9,10 10,8 Q11,4 14,4Z" fill="rgba(255,255,255,0.9)" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <div class="hero-section-name" data-editable>CARNES &amp; AVES</div>
+      <div class="hero-rule"></div>
+    </div>
+  </div>
+  <div class="content-grid">
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="250" cy="11" rx="6" ry="3" transform="rotate(20 250 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M14,4 Q18,3 19,7 Q20,11 16,14 Q14,15 12,14 L8,18 Q7,20 5,19 Q4,17 6,16 L10,12 Q9,10 10,8 Q11,4 14,4Z" fill="#6B4423" stroke="#5A3A1F" stroke-width="0.5"/><path d="M5,19 Q4,17 6,16" stroke="#5A3A1F" stroke-width="1" fill="none"/></svg></span>
+        <span class="sub-label" data-editable>POLLO</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Tallarin Saltado de Pollo</span><span class="dish-price" data-editable>S/ 30</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Milanesa de Pollo</span><span class="dish-price" data-editable>S/ 30</span></div><div class="dish-desc" data-editable>con patacones, papas fritas o pl&aacute;tano frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Pollo con Champi&ntilde;ones</span><span class="dish-price" data-editable>S/ 35</span></div><div class="dish-desc" data-editable>pollo, champi&ntilde;ones, con arroz</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chicharr&oacute;n de Pollo</span><span class="dish-price" data-editable>S/ 30</span></div><div class="dish-desc" data-editable>con patacones, papas fritas o pl&aacute;tano frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Pechuga a la Plancha</span><span class="dish-price" data-editable>S/ 30</span></div><div class="dish-desc" data-editable>con papas fritas, patacones o pl&aacute;tano frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Pollo Frito</span><span class="dish-price" data-editable>S/ 28</span></div><div class="dish-desc" data-editable>con patacones, pl&aacute;tano frito, maduro frito y ensalada</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Saltado de Pollo</span><span class="dish-price" data-editable>S/ 30</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Pollo a lo Cordon Bleu</span><span class="dish-price" data-editable>S/ 35</span></div><div class="dish-desc" data-editable>pollo enrollado con jam&oacute;n y queso, ba&ntilde;ado con salsa blanca, arroz y papa dorada</div></div>
+    </div>
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="150" cy="11" rx="6" ry="3" transform="rotate(25 150 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M4,16 Q3,13 5,10 Q8,7 12,8 Q17,8 20,11 Q22,14 20,17 Q17,19 12,18 Q7,18 4,16Z" fill="#8B3A1F" stroke="#5A2010" stroke-width="0.5"/><path d="M7,10 Q8,14 7,17 M11,9 Q12,13 11,17 M15,9 Q15,13 15,17" stroke="#5A2010" stroke-width="0.5" fill="none" opacity="0.5"/></svg></span>
+        <span class="sub-label" data-editable>CARNES</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Tallarin Saltado de Carne</span><span class="dish-price" data-editable>S/ 40</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Lomo Saltado</span><span class="dish-price" data-editable>S/ 32</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Lomo a la Plancha</span><span class="dish-price" data-editable>S/ 40</span></div><div class="dish-desc" data-editable>con papas fritas o pl&aacute;tano frito</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Lomo Saltado a lo Pobre</span><span class="dish-price" data-editable>S/ 40</span></div><div class="dish-desc" data-editable>con arroz y papas fritas</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Bistec a lo Pobre</span><span class="dish-price" data-editable>S/ 40</span></div><div class="dish-desc" data-editable>con arroz, pl&aacute;tano frito y maduro frito</div></div>
+    </div>
+    <svg class="corner-cluster-r" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210 M210,210 Q185,160 170,90 Q180,145 182,170 Q192,192 210,210 M210,210 Q195,155 185,80 Q190,140 192,165 Q198,190 210,210 M210,210 Q200,150 200,70 Q200,135 200,160 Q203,187 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/><path d="M210,210 Q195,180 200,145 Q210,170 210,210" fill="#3D6B40"/></svg>
+    <svg class="corner-cluster-l" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><g transform="scale(-1,1) translate(-220,0)"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/></g></svg>
+  </div>
+  <svg class="vine-border" viewBox="0 0 20 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M10,0 Q8,20 12,40 Q14,60 10,80 Q6,100 10,120 Q14,140 10,160 Q6,180 10,200 Q14,220 10,240 Q6,260 10,280 Q14,300 10,320 Q6,340 10,360 Q14,380 10,400" stroke="#2D5A2D" stroke-width="1.5" fill="none"/><path d="M10,20 Q2,16 0,20 Q2,24 10,20Z" fill="#3D6B40"/><path d="M10,40 Q18,36 20,40 Q18,44 10,40Z" fill="#3D6B40"/><path d="M10,60 Q2,56 0,60 Q2,64 10,60Z" fill="#3D6B40"/><path d="M10,80 Q18,76 20,80 Q18,84 10,80Z" fill="#3D6B40"/><path d="M10,100 Q2,96 0,100 Q2,104 10,100Z" fill="#3D6B40"/><path d="M10,120 Q18,116 20,120 Q18,124 10,120Z" fill="#3D6B40"/><path d="M10,140 Q2,136 0,140 Q2,144 10,140Z" fill="#3D6B40"/><path d="M10,160 Q18,156 20,160 Q18,164 10,160Z" fill="#3D6B40"/><path d="M10,180 Q2,176 0,180 Q2,184 10,180Z" fill="#3D6B40"/><path d="M10,200 Q18,196 20,200 Q18,204 10,200Z" fill="#3D6B40"/><path d="M10,220 Q2,216 0,220 Q2,224 10,220Z" fill="#3D6B40"/><path d="M10,240 Q18,236 20,240 Q18,244 10,240Z" fill="#3D6B40"/><path d="M10,260 Q2,256 0,260 Q2,264 10,260Z" fill="#3D6B40"/><path d="M10,280 Q18,276 20,280 Q18,284 10,280Z" fill="#3D6B40"/><circle cx="10" cy="50" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="130" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="210" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="290" r="2" fill="#2D5A2D" opacity="0.5"/></svg>
+  <div class="page-footer">maderalabradalodge.com &middot; +51 975 464 923 / 464 878 &middot; maderalabrada@hotmail.com</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 4 — PASTA · SOPAS · HAMBURGUESAS
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-topbar">
+    <span class="topbar-logo" data-editable>MADERA LABRADA LODGE</span>
+    <span class="topbar-page">CARTA 2026 &middot; P&aacute;g 4</span>
+  </div>
+  <div class="hero-wrap" id="heroP4">
+    <img id="imgP4" class="hero-img" src="./fotos/pasta_chaufa.jpg" alt="Pastas Sopas Hamburguesas">
+    <div class="hero-overlay"></div>
+    <div class="deco-heliconia-hero" aria-hidden="true">
+      <svg viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <path d="M40,110 Q38,70 42,40" stroke="#2D5A2D" stroke-width="3" fill="none"/>
+        <path d="M42,40 Q32,28 22,35 Q30,30 36,42 Q30,38 24,48 Q32,42 38,52Z" fill="#D94B2B" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M42,40 Q52,28 62,35 Q54,30 48,42 Q54,38 60,48 Q52,42 46,52Z" fill="#C13A20" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M22,35 Q18,33 20,38Z" fill="#8FB520"/>
+        <path d="M62,35 Q66,33 64,38Z" fill="#8FB520"/>
+        <path d="M38,65 Q28,69 32,75 M44,63 Q54,67 50,73" stroke="#3D6B40" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="hero-btns">
+      <button onclick="triggerPhotoChange('imgP4')" class="hero-btn">&#128247; Cambiar foto</button>
+      <button onclick="openAdj('imgP4')" class="hero-btn">&#8857; Ajustar encuadre</button>
+    </div>
+    <div class="hero-title-block">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+          <path d="M4,14 Q4,19 12,19 Q20,19 20,14 L4,14Z" fill="rgba(255,255,255,0.9)"/>
+          <path d="M3,14 L21,14" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+          <path d="M8,4 Q8,2 9,4 Q9,6 10,4" stroke="rgba(255,255,255,0.8)" stroke-width="1.2" fill="none"/>
+          <path d="M12,3 Q12,1 13,3 Q13,5 14,3" stroke="rgba(255,255,255,0.8)" stroke-width="1.2" fill="none"/>
+        </svg>
+      </div>
+      <div class="hero-section-name" data-editable style="font-size:18pt;">PASTA &middot; SOPAS &middot; HAMBURGUESAS</div>
+      <div class="hero-rule"></div>
+    </div>
+  </div>
+  <div class="content-grid">
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="250" cy="11" rx="6" ry="3" transform="rotate(20 250 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M4,14 Q4,19 12,19 Q20,19 20,14 L4,14Z" fill="var(--deep-green)"/><path d="M3,14 L21,14" stroke="var(--deep-green)" stroke-width="1.5"/><path d="M8,4 Q8,2 9,4 Q9,6 10,4" stroke="var(--mid-green)" stroke-width="1.2" fill="none"/><path d="M12,3 Q12,1 13,3 Q13,5 14,3" stroke="var(--mid-green)" stroke-width="1.2" fill="none"/></svg></span>
+        <span class="sub-label" data-editable>ESPAGUETI</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Al Alfredo</span><span class="dish-price" data-editable>S/ 25</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>A la Bolognesa</span><span class="dish-price" data-editable>S/ 25</span></div></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="150" cy="11" rx="6" ry="3" transform="rotate(25 150 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M4,12 Q4,18 12,18 Q20,18 20,12Z" fill="var(--deep-green)"/><line x1="4" y1="12" x2="20" y2="12" stroke="var(--deep-green)" stroke-width="1"/></svg></span>
+        <span class="sub-label" data-editable>TACU TACU</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>En Salsa de Mariscos</span><span class="dish-price" data-editable>S/ 40</span></div></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="200" cy="11" rx="6" ry="3" transform="rotate(20 200 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M4,14 Q4,19 12,19 Q20,19 20,14 L4,14Z" fill="var(--deep-green)"/><path d="M3,14 L21,14" stroke="var(--deep-green)" stroke-width="1.5"/><path d="M8,4 Q8,2 9,4 Q9,6 10,4" stroke="var(--mid-green)" stroke-width="1.2" fill="none"/><path d="M12,3 Q12,1 13,3 Q13,5 14,3" stroke="var(--mid-green)" stroke-width="1.2" fill="none"/><path d="M16,4 Q16,2 17,4 Q17,6 18,4" stroke="var(--mid-green)" stroke-width="1.2" fill="none"/></svg></span>
+        <span class="sub-label" data-editable>SOPAS</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Dieta de Pollo</span><span class="dish-price" data-editable>S/ 20</span></div><div class="dish-desc" data-editable>pollo y verduras</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Sopa a la Minuta</span><span class="dish-price" data-editable>S/ 25</span></div><div class="dish-desc" data-editable>carne molida y verduras</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Sopa Criolla</span><span class="dish-price" data-editable>S/ 25</span></div><div class="dish-desc" data-editable>carne molida, leche, cabello de &aacute;ngel</div></div>
+    </div>
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="11" rx="6" ry="3" transform="rotate(25 100 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><rect x="3" y="5" width="18" height="3.5" rx="1.5" fill="#C87820"/><rect x="4" y="9" width="16" height="2.5" fill="#8B3A1F"/><rect x="4" y="12" width="16" height="2" fill="#6B8B2A"/><rect x="3" y="14.5" width="18" height="4" rx="2" fill="#C87820"/></svg></span>
+        <span class="sub-label" data-editable>HAMBURGUESAS</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Simple</span><span class="dish-price" data-editable>S/ 15</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Royal</span><span class="dish-price" data-editable>S/ 18</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Cheese</span><span class="dish-price" data-editable>S/ 16</span></div></div>
+    </div>
+    <svg class="corner-cluster-r" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210 M210,210 Q185,160 170,90 Q180,145 182,170 Q192,192 210,210 M210,210 Q195,155 185,80 Q190,140 192,165 Q198,190 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/><path d="M210,210 Q195,180 200,145 Q210,170 210,210" fill="#3D6B40"/></svg>
+    <svg class="corner-cluster-l" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><g transform="scale(-1,1) translate(-220,0)"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/></g></svg>
+  </div>
+  <svg class="vine-border" viewBox="0 0 20 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M10,0 Q8,20 12,40 Q14,60 10,80 Q6,100 10,120 Q14,140 10,160 Q6,180 10,200 Q14,220 10,240 Q6,260 10,280 Q14,300 10,320 Q6,340 10,360 Q14,380 10,400" stroke="#2D5A2D" stroke-width="1.5" fill="none"/><path d="M10,20 Q2,16 0,20 Q2,24 10,20Z" fill="#3D6B40"/><path d="M10,40 Q18,36 20,40 Q18,44 10,40Z" fill="#3D6B40"/><path d="M10,60 Q2,56 0,60 Q2,64 10,60Z" fill="#3D6B40"/><path d="M10,80 Q18,76 20,80 Q18,84 10,80Z" fill="#3D6B40"/><path d="M10,100 Q2,96 0,100 Q2,104 10,100Z" fill="#3D6B40"/><path d="M10,120 Q18,116 20,120 Q18,124 10,120Z" fill="#3D6B40"/><path d="M10,140 Q2,136 0,140 Q2,144 10,140Z" fill="#3D6B40"/><path d="M10,160 Q18,156 20,160 Q18,164 10,160Z" fill="#3D6B40"/><path d="M10,180 Q2,176 0,180 Q2,184 10,180Z" fill="#3D6B40"/><path d="M10,200 Q18,196 20,200 Q18,204 10,200Z" fill="#3D6B40"/><path d="M10,220 Q2,216 0,220 Q2,224 10,220Z" fill="#3D6B40"/><path d="M10,240 Q18,236 20,240 Q18,244 10,240Z" fill="#3D6B40"/><circle cx="10" cy="50" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="130" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="210" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="290" r="2" fill="#2D5A2D" opacity="0.5"/></svg>
+  <div class="page-footer">maderalabradalodge.com &middot; +51 975 464 923 / 464 878 &middot; maderalabrada@hotmail.com</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 5 — SANDWICHES · PIQUEOS · PESCADOS
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-topbar">
+    <span class="topbar-logo" data-editable>MADERA LABRADA LODGE</span>
+    <span class="topbar-page">CARTA 2026 &middot; P&aacute;g 5</span>
+  </div>
+  <div class="hero-wrap" id="heroP5">
+    <img id="imgP5" class="hero-img" src="./fotos/regionales_mixto.jpg" alt="Sandwiches Piqueos">
+    <div class="hero-overlay"></div>
+    <div class="deco-heliconia-hero" aria-hidden="true">
+      <svg viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <path d="M40,110 Q38,70 42,40" stroke="#2D5A2D" stroke-width="3" fill="none"/>
+        <path d="M42,40 Q32,28 22,35 Q30,30 36,42 Q30,38 24,48 Q32,42 38,52Z" fill="#D94B2B" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M42,40 Q52,28 62,35 Q54,30 48,42 Q54,38 60,48 Q52,42 46,52Z" fill="#C13A20" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M22,35 Q18,33 20,38Z" fill="#8FB520"/><path d="M62,35 Q66,33 64,38Z" fill="#8FB520"/>
+        <path d="M38,65 Q28,69 32,75 M44,63 Q54,67 50,73" stroke="#3D6B40" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="hero-btns">
+      <button onclick="triggerPhotoChange('imgP5')" class="hero-btn">&#128247; Cambiar foto</button>
+      <button onclick="openAdj('imgP5')" class="hero-btn">&#8857; Ajustar encuadre</button>
+    </div>
+    <div class="hero-title-block">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+          <rect x="3" y="4" width="18" height="4" rx="2" fill="rgba(255,255,255,0.9)"/>
+          <rect x="4" y="8.5" width="16" height="2" fill="rgba(255,255,255,0.6)"/>
+          <rect x="4" y="11" width="16" height="2.5" fill="rgba(255,255,255,0.5)"/>
+          <rect x="3" y="14" width="18" height="3.5" rx="2" fill="rgba(255,255,255,0.9)"/>
+        </svg>
+      </div>
+      <div class="hero-section-name" data-editable style="font-size:18pt;">S&Aacute;NDWICHES &middot; PIQUEOS &middot; PESCADOS</div>
+      <div class="hero-rule"></div>
+    </div>
+  </div>
+  <div class="content-grid">
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="250" cy="11" rx="6" ry="3" transform="rotate(20 250 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><rect x="3" y="4" width="18" height="4" rx="2" fill="#C87820"/><rect x="4" y="8.5" width="16" height="2" fill="#C4E44A" opacity="0.8"/><rect x="4" y="11" width="16" height="2.5" fill="#D94B2B" opacity="0.7"/><rect x="4" y="14" width="16" height="2" fill="#C4E44A" opacity="0.8"/><rect x="3" y="16.5" width="18" height="3.5" rx="2" fill="#C87820"/></svg></span>
+        <span class="sub-label" data-editable>S&Aacute;NDWICH</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Jamonada</span><span class="dish-price" data-editable>S/ 8</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Mixto</span><span class="dish-price" data-editable>S/ 9</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Huevo Frito</span><span class="dish-price" data-editable>S/ 7</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Huevo Revuelto</span><span class="dish-price" data-editable>S/ 8</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Queso</span><span class="dish-price" data-editable>S/ 6</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Club</span><span class="dish-price" data-editable>S/ 17</span></div></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="150" cy="11" rx="6" ry="3" transform="rotate(25 150 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><rect x="3" y="4" width="18" height="4" rx="2" fill="#C87820"/><rect x="4" y="8.5" width="16" height="6" fill="#D94B2B" opacity="0.6"/><rect x="3" y="15" width="18" height="4" rx="2" fill="#C87820"/></svg></span>
+        <span class="sub-label" data-editable>TRIPLES</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Jam&oacute;n</span><span class="dish-price" data-editable>S/ 15</span></div><div class="dish-desc" data-editable>jam&oacute;n, queso, tomate</div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Pollo</span><span class="dish-price" data-editable>S/ 20</span></div><div class="dish-desc" data-editable>pollo, huevo, jam&oacute;n</div></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="200" cy="11" rx="6" ry="3" transform="rotate(20 200 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><circle cx="12" cy="12" r="8" fill="#E8961A" opacity="0.8"/><circle cx="12" cy="12" r="5" fill="#F5B830" opacity="0.6"/><line x1="12" y1="5" x2="12" y2="19" stroke="#C47D0E" stroke-width="0.8" opacity="0.6"/><line x1="5" y1="12" x2="19" y2="12" stroke="#C47D0E" stroke-width="0.8" opacity="0.6"/></svg></span>
+        <span class="sub-label" data-editable>HUEVOS</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Frito c/2 panes</span><span class="dish-price" data-editable>S/ 7</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Revuelto Simple</span><span class="dish-price" data-editable>S/ 7</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Revuelto Mixto</span><span class="dish-price" data-editable>S/ 8</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Omelet Mixto</span><span class="dish-price" data-editable>S/ 8</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Omelet Simple</span><span class="dish-price" data-editable>S/ 7</span></div></div>
+    </div>
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="11" rx="6" ry="3" transform="rotate(25 100 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M12,22 Q12,14 8,10 Q4,6 6,4 Q10,3 14,7 Q17,10 16,14 Q15,17 12,22Z" fill="var(--leaf)"/><path d="M12,22 Q12,14 16,10 Q20,6 18,4 Q14,3 10,7 Q7,10 8,14 Q9,17 12,22Z" fill="var(--mid-green)" opacity="0.6"/><line x1="12" y1="22" x2="12" y2="10" stroke="var(--deep-green)" stroke-width="0.8"/></svg></span>
+        <span class="sub-label" data-editable>PIQUEO</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Piqueo ML <span class="badge">FIRMA</span></span><span class="dish-price" data-editable>S/ 70</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Teque&ntilde;os Regionales</span><span class="dish-price" data-editable>S/ 25</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Teque&ntilde;os Queso</span><span class="dish-price" data-editable>S/ 15</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Teque&ntilde;os Hot Dog</span><span class="dish-price" data-editable>S/ 15</span></div></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="250" cy="11" rx="6" ry="3" transform="rotate(20 250 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M15,12 Q18,8 22,8 Q20,12 22,16 Q18,16 15,12Z" fill="var(--deep-green)"/><ellipse cx="10" cy="12" rx="7" ry="4.5" fill="var(--deep-green)"/><circle cx="5" cy="11" r="1" fill="var(--parch-lt)"/></svg></span>
+        <span class="sub-label" data-editable>PESCADOS &amp; MARISCOS</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Ceviche Corvina</span><span class="dish-price" data-editable>S/ 25</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Ceviche Mixto</span><span class="dish-price" data-editable>S/ 40</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Leche Tigre</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chaufa Mariscos</span><span class="dish-price" data-editable>S/ 35</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chicharr&oacute;n Mixto</span><span class="dish-price" data-editable>S/ 35</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chicharr&oacute;n Pescado</span><span class="dish-price" data-editable>S/ 30</span></div></div>
+    </div>
+    <svg class="corner-cluster-r" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210 M210,210 Q185,160 170,90 Q180,145 182,170 Q192,192 210,210 M210,210 Q195,155 185,80 Q190,140 192,165 Q198,190 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/><path d="M210,210 Q195,180 200,145 Q210,170 210,210" fill="#3D6B40"/></svg>
+    <svg class="corner-cluster-l" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><g transform="scale(-1,1) translate(-220,0)"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/></g></svg>
+  </div>
+  <svg class="vine-border" viewBox="0 0 20 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M10,0 Q8,20 12,40 Q14,60 10,80 Q6,100 10,120 Q14,140 10,160 Q6,180 10,200 Q14,220 10,240 Q6,260 10,280 Q14,300 10,320 Q6,340 10,360 Q14,380 10,400" stroke="#2D5A2D" stroke-width="1.5" fill="none"/><path d="M10,20 Q2,16 0,20 Q2,24 10,20Z" fill="#3D6B40"/><path d="M10,40 Q18,36 20,40 Q18,44 10,40Z" fill="#3D6B40"/><path d="M10,60 Q2,56 0,60 Q2,64 10,60Z" fill="#3D6B40"/><path d="M10,80 Q18,76 20,80 Q18,84 10,80Z" fill="#3D6B40"/><path d="M10,100 Q2,96 0,100 Q2,104 10,100Z" fill="#3D6B40"/><path d="M10,120 Q18,116 20,120 Q18,124 10,120Z" fill="#3D6B40"/><path d="M10,140 Q2,136 0,140 Q2,144 10,140Z" fill="#3D6B40"/><path d="M10,160 Q18,156 20,160 Q18,164 10,160Z" fill="#3D6B40"/><path d="M10,180 Q2,176 0,180 Q2,184 10,180Z" fill="#3D6B40"/><path d="M10,200 Q18,196 20,200 Q18,204 10,200Z" fill="#3D6B40"/><path d="M10,220 Q2,216 0,220 Q2,224 10,220Z" fill="#3D6B40"/><path d="M10,240 Q18,236 20,240 Q18,244 10,240Z" fill="#3D6B40"/><circle cx="10" cy="50" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="130" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="210" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="290" r="2" fill="#2D5A2D" opacity="0.5"/></svg>
+  <div class="page-footer">maderalabradalodge.com &middot; +51 975 464 923 / 464 878 &middot; maderalabrada@hotmail.com</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 6 — GUARNICIONES · POSTRES · JUGOS · REFRESCOS
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-topbar">
+    <span class="topbar-logo" data-editable>MADERA LABRADA LODGE</span>
+    <span class="topbar-page">CARTA 2026 &middot; P&aacute;g 6</span>
+  </div>
+  <div class="hero-wrap" id="heroP6">
+    <img id="imgP6" class="hero-img" src="./fotos/ambiente_cafe.jpg" alt="Guarniciones Jugos Postres">
+    <div class="hero-overlay"></div>
+    <div class="deco-heliconia-hero" aria-hidden="true">
+      <svg viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <path d="M40,110 Q38,70 42,40" stroke="#2D5A2D" stroke-width="3" fill="none"/>
+        <path d="M42,40 Q32,28 22,35 Q30,30 36,42 Q30,38 24,48 Q32,42 38,52Z" fill="#D94B2B" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M42,40 Q52,28 62,35 Q54,30 48,42 Q54,38 60,48 Q52,42 46,52Z" fill="#C13A20" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M22,35 Q18,33 20,38Z" fill="#8FB520"/><path d="M62,35 Q66,33 64,38Z" fill="#8FB520"/>
+        <path d="M38,65 Q28,69 32,75 M44,63 Q54,67 50,73" stroke="#3D6B40" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="hero-btns">
+      <button onclick="triggerPhotoChange('imgP6')" class="hero-btn">&#128247; Cambiar foto</button>
+      <button onclick="openAdj('imgP6')" class="hero-btn">&#8857; Ajustar encuadre</button>
+    </div>
+    <div class="hero-title-block">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+          <path d="M12,22 Q12,14 8,10 Q4,6 6,4 Q10,3 14,7 Q17,10 16,14 Q15,17 12,22Z" fill="rgba(255,255,255,0.9)"/>
+          <path d="M12,22 Q12,14 16,10 Q20,6 18,4 Q14,3 10,7 Q7,10 8,14 Q9,17 12,22Z" fill="rgba(255,255,255,0.7)"/>
+          <line x1="12" y1="22" x2="12" y2="10" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div class="hero-section-name" data-editable style="font-size:16pt;">GUARNICIONES &middot; POSTRES &middot; JUGOS &middot; REFRESCOS</div>
+      <div class="hero-rule"></div>
+    </div>
+  </div>
+  <div class="content-grid">
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="250" cy="11" rx="6" ry="3" transform="rotate(20 250 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M12,22 Q12,14 8,10 Q4,6 6,4 Q10,3 14,7 Q17,10 16,14 Q15,17 12,22Z" fill="var(--leaf)"/><path d="M12,22 Q12,14 16,10 Q20,6 18,4 Q14,3 10,7 Q7,10 8,14 Q9,17 12,22Z" fill="var(--mid-green)" opacity="0.6"/><line x1="12" y1="22" x2="12" y2="10" stroke="var(--deep-green)" stroke-width="0.8"/></svg></span>
+        <span class="sub-label" data-editable>GUARNICIONES</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Cecina Sola</span><span class="dish-price" data-editable>S/ 15</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chorizo Solo</span><span class="dish-price" data-editable>S/ 15</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Patacones</span><span class="dish-price" data-editable>S/ 7</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Tacacho</span><span class="dish-price" data-editable>S/ 8</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Maduro</span><span class="dish-price" data-editable>S/ 7</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Papas Fritas</span><span class="dish-price" data-editable>S/ 7</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Yuca</span><span class="dish-price" data-editable>S/ 7</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Arroz</span><span class="dish-price" data-editable>S/ 4</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Ensalada</span><span class="dish-price" data-editable>S/ 7</span></div><div class="dish-desc" data-editable>pepino, tomate, lechuga</div></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="150" cy="11" rx="6" ry="3" transform="rotate(25 150 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><circle cx="12" cy="12" r="9" fill="#E8961A" stroke="#C47D0E" stroke-width="0.5"/><circle cx="12" cy="12" r="6" fill="#F5B830" opacity="0.6"/></svg></span>
+        <span class="sub-label" data-editable>POSTRES</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Ensalada de Fruta</span><span class="dish-price" data-editable>S/ 12</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Panqueque</span><span class="dish-price" data-editable>S/ 12</span></div></div>
+    </div>
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="11" rx="6" ry="3" transform="rotate(25 100 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><circle cx="12" cy="12" r="9" fill="#E8961A" stroke="#C47D0E" stroke-width="0.5"/><circle cx="12" cy="12" r="6" fill="#F5B830" opacity="0.6"/><line x1="12" y1="6" x2="12" y2="18" stroke="#C47D0E" stroke-width="0.8" opacity="0.6"/><line x1="6" y1="12" x2="18" y2="12" stroke="#C47D0E" stroke-width="0.8" opacity="0.6"/></svg></span>
+        <span class="sub-label" data-editable>JUGOS</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="juice-header">
+        <span></span><span data-editable>½ L</span><span data-editable>1 L</span>
+      </div>
+      <div class="juice-row"><span class="juice-name" data-editable>Papaya</span><span class="juice-sm" data-editable>S/ 10</span><span class="juice-lg" data-editable>S/ 20</span></div>
+      <div class="juice-row"><span class="juice-name" data-editable>Pi&ntilde;a</span><span class="juice-sm" data-editable>S/ 10</span><span class="juice-lg" data-editable>S/ 20</span></div>
+      <div class="juice-row"><span class="juice-name" data-editable>Surtido</span><span class="juice-sm" data-editable>S/ 14</span><span class="juice-lg" data-editable>S/ 28</span></div>
+      <div class="juice-row"><span class="juice-name" data-editable>Especial</span><span class="juice-sm" data-editable>S/ 14</span><span class="juice-lg" data-editable>S/ 28</span></div>
+      <div class="juice-row"><span class="juice-name" data-editable>Batido Pl&aacute;tano/Leche</span><span class="juice-sm" data-editable>S/ 12</span><span class="juice-lg" data-editable>S/ 24</span></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="250" cy="11" rx="6" ry="3" transform="rotate(20 250 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M5,4 L19,4 L13,13 L13,19 L16,19 L16,21 L8,21 L8,19 L11,19 L11,13 Z" fill="var(--deep-green)" opacity="0.85"/><circle cx="17" cy="6" r="2" fill="#C47D0E" opacity="0.7"/></svg></span>
+        <span class="sub-label" data-editable>REFRESCOS</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Maracuy&aacute;</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Uva</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Cocona</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Cam&uacute; Cam&uacute;</span><span class="dish-price" data-editable>S/ 25</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Limonada</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Limonada Frozem</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+    </div>
+    <svg class="corner-cluster-r" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210 M210,210 Q185,160 170,90 Q180,145 182,170 Q192,192 210,210 M210,210 Q195,155 185,80 Q190,140 192,165 Q198,190 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/><path d="M210,210 Q195,180 200,145 Q210,170 210,210" fill="#3D6B40"/></svg>
+    <svg class="corner-cluster-l" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><g transform="scale(-1,1) translate(-220,0)"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/></g></svg>
+  </div>
+  <svg class="vine-border" viewBox="0 0 20 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M10,0 Q8,20 12,40 Q14,60 10,80 Q6,100 10,120 Q14,140 10,160 Q6,180 10,200 Q14,220 10,240 Q6,260 10,280 Q14,300 10,320 Q6,340 10,360 Q14,380 10,400" stroke="#2D5A2D" stroke-width="1.5" fill="none"/><path d="M10,20 Q2,16 0,20 Q2,24 10,20Z" fill="#3D6B40"/><path d="M10,40 Q18,36 20,40 Q18,44 10,40Z" fill="#3D6B40"/><path d="M10,60 Q2,56 0,60 Q2,64 10,60Z" fill="#3D6B40"/><path d="M10,80 Q18,76 20,80 Q18,84 10,80Z" fill="#3D6B40"/><path d="M10,100 Q2,96 0,100 Q2,104 10,100Z" fill="#3D6B40"/><path d="M10,120 Q18,116 20,120 Q18,124 10,120Z" fill="#3D6B40"/><path d="M10,140 Q2,136 0,140 Q2,144 10,140Z" fill="#3D6B40"/><path d="M10,160 Q18,156 20,160 Q18,164 10,160Z" fill="#3D6B40"/><path d="M10,180 Q2,176 0,180 Q2,184 10,180Z" fill="#3D6B40"/><path d="M10,200 Q18,196 20,200 Q18,204 10,200Z" fill="#3D6B40"/><path d="M10,220 Q2,216 0,220 Q2,224 10,220Z" fill="#3D6B40"/><circle cx="10" cy="50" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="130" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="210" r="2" fill="#2D5A2D" opacity="0.5"/></svg>
+  <div class="page-footer">maderalabradalodge.com &middot; +51 975 464 923 / 464 878 &middot; maderalabrada@hotmail.com</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 7 — CALIENTES · CERVEZAS · BEBIDAS
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-topbar">
+    <span class="topbar-logo" data-editable>MADERA LABRADA LODGE</span>
+    <span class="topbar-page">CARTA 2026 &middot; P&aacute;g 7</span>
+  </div>
+  <div class="hero-wrap" id="heroP7">
+    <img id="imgP7" class="hero-img" src="./fotos/bebidas_cocteles.jpg" alt="Calientes Cervezas Bebidas">
+    <div class="hero-overlay"></div>
+    <div class="deco-heliconia-hero" aria-hidden="true">
+      <svg viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <path d="M40,110 Q38,70 42,40" stroke="#2D5A2D" stroke-width="3" fill="none"/>
+        <path d="M42,40 Q32,28 22,35 Q30,30 36,42 Q30,38 24,48 Q32,42 38,52Z" fill="#D94B2B" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M42,40 Q52,28 62,35 Q54,30 48,42 Q54,38 60,48 Q52,42 46,52Z" fill="#C13A20" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M22,35 Q18,33 20,38Z" fill="#8FB520"/><path d="M62,35 Q66,33 64,38Z" fill="#8FB520"/>
+        <path d="M38,65 Q28,69 32,75 M44,63 Q54,67 50,73" stroke="#3D6B40" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="hero-btns">
+      <button onclick="triggerPhotoChange('imgP7')" class="hero-btn">&#128247; Cambiar foto</button>
+      <button onclick="openAdj('imgP7')" class="hero-btn">&#8857; Ajustar encuadre</button>
+    </div>
+    <div class="hero-title-block">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+          <path d="M5,8 L5,20 Q5,21 7,21 L16,21 Q17,21 17,20 L17,8Z" fill="rgba(255,255,255,0.9)"/>
+          <path d="M17,10 Q21,10 21,13 Q21,16 17,16" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="none"/>
+          <rect x="5" y="8" width="12" height="3" fill="rgba(255,255,255,0.5)" rx="1"/>
+        </svg>
+      </div>
+      <div class="hero-section-name" data-editable style="font-size:18pt;">CALIENTES &middot; CERVEZAS &middot; BEBIDAS</div>
+      <div class="hero-rule"></div>
+    </div>
+  </div>
+  <div class="content-grid">
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="250" cy="11" rx="6" ry="3" transform="rotate(20 250 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><rect x="8" y="2" width="8" height="3" rx="1" fill="var(--deep-green)"/><path d="M6,5 L6,20 Q6,21 8,21 L16,21 Q18,21 18,20 L18,5Z" fill="var(--deep-green)" opacity="0.85"/><path d="M9,10 Q9,8 10,7" stroke="var(--mid-green)" stroke-width="1" fill="none"/><path d="M12,9 Q12,7 13,6" stroke="var(--mid-green)" stroke-width="1" fill="none"/></svg></span>
+        <span class="sub-label" data-editable>CALIENTES</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>T&eacute; / Infusiones</span><span class="dish-price" data-editable>S/ 3</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Caf&eacute;</span><span class="dish-price" data-editable>S/ 4</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Leche</span><span class="dish-price" data-editable>S/ 4</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Caf&eacute; con Leche</span><span class="dish-price" data-editable>S/ 8</span></div></div>
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="150" cy="11" rx="6" ry="3" transform="rotate(25 150 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M5,8 L5,20 Q5,21 7,21 L16,21 Q17,21 17,20 L17,8Z" fill="#C87820"/><path d="M17,10 Q21,10 21,13 Q21,16 17,16" stroke="#A86010" stroke-width="1.5" fill="none"/><rect x="5" y="8" width="12" height="3" fill="var(--parch-lt)" opacity="0.5" rx="1"/></svg></span>
+        <span class="sub-label" data-editable>CERVEZAS</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Cuzque&ntilde;a Trigo / Dorada</span><span class="dish-price" data-editable>S/ 14</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Pilsen</span><span class="dish-price" data-editable>S/ 12</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>San Juan</span><span class="dish-price" data-editable>S/ 12</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Corona</span><span class="dish-price" data-editable>S/ 10</span></div></div>
+    </div>
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="11" rx="6" ry="3" transform="rotate(25 100 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><rect x="10" y="2" width="4" height="4" rx="1" fill="var(--deep-green)"/><path d="M8,6 Q6,8 6,10 L6,20 Q6,21 7,21 L17,21 Q18,21 18,20 L18,10 Q18,8 16,6Z" fill="var(--deep-green)" opacity="0.85"/><rect x="6" y="13" width="12" height="2" fill="var(--leaf)" opacity="0.5"/></svg></span>
+        <span class="sub-label" data-editable>BEBIDAS</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Agua San Luis 750ml</span><span class="dish-price" data-editable>S/ 4</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Agua San Luis 2.5L</span><span class="dish-price" data-editable>S/ 8</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Coca Cola 500ml</span><span class="dish-price" data-editable>S/ 5</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Coca Cola 1.5L</span><span class="dish-price" data-editable>S/ 10</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Coca Cola 2.5L</span><span class="dish-price" data-editable>S/ 15</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Inca Cola 500ml</span><span class="dish-price" data-editable>S/ 5</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Inca Cola 1.5L</span><span class="dish-price" data-editable>S/ 10</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Inca Cola 2.5L</span><span class="dish-price" data-editable>S/ 15</span></div></div>
+    </div>
+    <svg class="corner-cluster-r" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210 M210,210 Q185,160 170,90 Q180,145 182,170 Q192,192 210,210 M210,210 Q195,155 185,80 Q190,140 192,165 Q198,190 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/><path d="M210,210 Q195,180 200,145 Q210,170 210,210" fill="#3D6B40"/></svg>
+    <svg class="corner-cluster-l" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><g transform="scale(-1,1) translate(-220,0)"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/></g></svg>
+  </div>
+  <svg class="vine-border" viewBox="0 0 20 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M10,0 Q8,20 12,40 Q14,60 10,80 Q6,100 10,120 Q14,140 10,160 Q6,180 10,200 Q14,220 10,240 Q6,260 10,280 Q14,300 10,320 Q6,340 10,360 Q14,380 10,400" stroke="#2D5A2D" stroke-width="1.5" fill="none"/><path d="M10,20 Q2,16 0,20 Q2,24 10,20Z" fill="#3D6B40"/><path d="M10,40 Q18,36 20,40 Q18,44 10,40Z" fill="#3D6B40"/><path d="M10,60 Q2,56 0,60 Q2,64 10,60Z" fill="#3D6B40"/><path d="M10,80 Q18,76 20,80 Q18,84 10,80Z" fill="#3D6B40"/><path d="M10,100 Q2,96 0,100 Q2,104 10,100Z" fill="#3D6B40"/><path d="M10,120 Q18,116 20,120 Q18,124 10,120Z" fill="#3D6B40"/><path d="M10,140 Q2,136 0,140 Q2,144 10,140Z" fill="#3D6B40"/><path d="M10,160 Q18,156 20,160 Q18,164 10,160Z" fill="#3D6B40"/><path d="M10,180 Q2,176 0,180 Q2,184 10,180Z" fill="#3D6B40"/><path d="M10,200 Q18,196 20,200 Q18,204 10,200Z" fill="#3D6B40"/><path d="M10,220 Q2,216 0,220 Q2,224 10,220Z" fill="#3D6B40"/><circle cx="10" cy="50" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="130" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="210" r="2" fill="#2D5A2D" opacity="0.5"/></svg>
+  <div class="page-footer">maderalabradalodge.com &middot; +51 975 464 923 / 464 878 &middot; maderalabrada@hotmail.com</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 8 — BAR
+══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-topbar">
+    <span class="topbar-logo" data-editable>MADERA LABRADA LODGE</span>
+    <span class="topbar-page">CARTA 2026 &middot; P&aacute;g 8</span>
+  </div>
+  <div class="hero-wrap" id="heroP8">
+    <img id="imgP8" class="hero-img" src="./fotos/bar_lifestyle.jpg" alt="Bar">
+    <div class="hero-overlay"></div>
+    <div class="deco-heliconia-hero" aria-hidden="true">
+      <svg viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <path d="M40,110 Q38,70 42,40" stroke="#2D5A2D" stroke-width="3" fill="none"/>
+        <path d="M42,40 Q32,28 22,35 Q30,30 36,42 Q30,38 24,48 Q32,42 38,52 Q32,48 28,58 Q36,50 40,62Z" fill="#D94B2B" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M42,40 Q52,28 62,35 Q54,30 48,42 Q54,38 60,48 Q52,42 46,52 Q52,48 56,58 Q48,50 44,62Z" fill="#C13A20" stroke="#A33520" stroke-width="0.5"/>
+        <path d="M22,35 Q18,33 20,38Z" fill="#8FB520"/><path d="M62,35 Q66,33 64,38Z" fill="#8FB520"/>
+        <path d="M28,58 Q24,56 26,61Z" fill="#8FB520"/><path d="M56,58 Q60,56 58,61Z" fill="#8FB520"/>
+        <path d="M38,75 Q28,79 32,85 M44,73 Q54,77 50,83" stroke="#3D6B40" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+    <div class="hero-btns">
+      <button onclick="triggerPhotoChange('imgP8')" class="hero-btn">&#128247; Cambiar foto</button>
+      <button onclick="openAdj('imgP8')" class="hero-btn">&#8857; Ajustar encuadre</button>
+    </div>
+    <div class="hero-title-block">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+          <path d="M5,4 L19,4 L13,13 L13,19 L16,19 L16,21 L8,21 L8,19 L11,19 L11,13 Z" fill="rgba(255,255,255,0.9)"/>
+          <circle cx="17" cy="6" r="2" fill="rgba(196,125,14,0.9)"/>
+        </svg>
+      </div>
+      <div class="hero-section-name" data-editable>BAR</div>
+      <div class="hero-rule"></div>
+    </div>
+  </div>
+  <div class="content-grid">
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,2 100,7 Q150,12 200,7 Q250,2 300,7 Q350,12 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="3" rx="7" ry="3.5" transform="rotate(-25 100 3)" fill="#3D6B40" opacity="0.6"/><ellipse cx="250" cy="11" rx="6" ry="3" transform="rotate(20 250 11)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M5,4 L19,4 L13,13 L13,19 L16,19 L16,21 L8,21 L8,19 L11,19 L11,13 Z" fill="var(--deep-green)" opacity="0.85"/><circle cx="17" cy="6" r="2" fill="#C47D0E" opacity="0.7"/></svg></span>
+        <span class="sub-label" data-editable>COCTELES</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>C&oacute;ctel de Uva</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Cocona</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Cam&uacute; Cam&uacute;</span><span class="dish-price" data-editable>S/ 25</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Maracuy&aacute;</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Caf&eacute;</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+    </div>
+    <div class="col">
+      <svg class="vine-div" viewBox="0 0 400 14" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,7 Q50,12 100,7 Q150,2 200,7 Q250,12 300,7 Q350,2 400,7" stroke="#2D5A2D" stroke-width="1.2" fill="none"/><ellipse cx="100" cy="11" rx="6" ry="3" transform="rotate(25 100 11)" fill="#3D6B40" opacity="0.6"/><ellipse cx="300" cy="3" rx="7" ry="3.5" transform="rotate(-20 300 3)" fill="#3D6B40" opacity="0.6"/></svg>
+      <div class="sub-head">
+        <span class="sub-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="18" height="18"><path d="M5,4 L19,4 L13,13 L13,19 L16,19 L16,21 L8,21 L8,19 L11,19 L11,13 Z" fill="var(--deep-green)" opacity="0.85"/><circle cx="17" cy="6" r="2" fill="#C47D0E" opacity="0.7"/></svg></span>
+        <span class="sub-label" data-editable>TRAGOS CORTOS</span>
+        <div class="sub-rule"></div>
+      </div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Pi&ntilde;a Colada</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Algarrobina</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Margarita Corona</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Pisco Sour</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Maracuy&aacute; Sour</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Colada Fresh</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Tinto de Verano</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chilcano de Pisco</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Chilcano de Maracuy&aacute;</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Negroni</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Mojito</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Machu Picchu</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+      <div class="dish"><div class="dish-top"><span class="dish-name" data-editable>Cuba Libre</span><span class="dish-price" data-editable>S/ 20</span></div></div>
+    </div>
+    <svg class="corner-cluster-r" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210 M210,210 Q185,160 170,90 Q180,145 182,170 Q192,192 210,210 M210,210 Q195,155 185,80 Q190,140 192,165 Q198,190 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/><path d="M210,210 Q195,180 200,145 Q210,170 210,210" fill="#3D6B40"/></svg>
+    <svg class="corner-cluster-l" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><g transform="scale(-1,1) translate(-220,0)"><path d="M210,210 Q180,170 160,120 Q175,160 180,180 Q190,195 210,210 M210,210 Q175,165 150,100 Q165,150 170,175 Q185,195 210,210" fill="#2D5A2D"/><path d="M210,210 Q150,185 80,150 Q110,170 150,185 Q175,196 210,210" fill="#1B3A1F" opacity="0.8"/></g></svg>
+  </div>
+  <svg class="vine-border" viewBox="0 0 20 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M10,0 Q8,20 12,40 Q14,60 10,80 Q6,100 10,120 Q14,140 10,160 Q6,180 10,200 Q14,220 10,240 Q6,260 10,280 Q14,300 10,320 Q6,340 10,360 Q14,380 10,400" stroke="#2D5A2D" stroke-width="1.5" fill="none"/><path d="M10,20 Q2,16 0,20 Q2,24 10,20Z" fill="#3D6B40"/><path d="M10,40 Q18,36 20,40 Q18,44 10,40Z" fill="#3D6B40"/><path d="M10,60 Q2,56 0,60 Q2,64 10,60Z" fill="#3D6B40"/><path d="M10,80 Q18,76 20,80 Q18,84 10,80Z" fill="#3D6B40"/><path d="M10,100 Q2,96 0,100 Q2,104 10,100Z" fill="#3D6B40"/><path d="M10,120 Q18,116 20,120 Q18,124 10,120Z" fill="#3D6B40"/><path d="M10,140 Q2,136 0,140 Q2,144 10,140Z" fill="#3D6B40"/><path d="M10,160 Q18,156 20,160 Q18,164 10,160Z" fill="#3D6B40"/><path d="M10,180 Q2,176 0,180 Q2,184 10,180Z" fill="#3D6B40"/><path d="M10,200 Q18,196 20,200 Q18,204 10,200Z" fill="#3D6B40"/><path d="M10,220 Q2,216 0,220 Q2,224 10,220Z" fill="#3D6B40"/><circle cx="10" cy="50" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="130" r="2" fill="#2D5A2D" opacity="0.5"/><circle cx="10" cy="210" r="2" fill="#2D5A2D" opacity="0.5"/></svg>
+  <div class="page-footer">maderalabradalodge.com &middot; +51 975 464 923 / 464 878 &middot; maderalabrada@hotmail.com</div>
+</div>
+
+<!-- ══ ADJUSTMENT PANEL ══ -->
+<div id="adj-panel" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:rgba(27,58,31,0.97);backdrop-filter:blur(14px);border:1px solid rgba(196,125,14,0.4);
+  border-radius:10px;padding:12px 18px;z-index:9999;gap:10px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 8px 32px rgba(0,0,0,0.5);min-width:340px;font-family:'Inter',sans-serif;font-size:11px;color:#F5F0E6;">
+  <span style="font-family:'Cinzel';font-size:9px;letter-spacing:1px;color:var(--gold-lt);white-space:nowrap;">&#8857; AJUSTAR ENCUADRE</span>
+  <label style="display:flex;align-items:center;gap:5px;">&larr; &rarr;<input id="adj-x" type="range" min="0" max="100" value="50" oninput="changeAdj('x',this.value)" style="width:85px;accent-color:var(--gold);"><span id="adj-xv" style="width:20px;text-align:right;">50</span></label>
+  <label style="display:flex;align-items:center;gap:5px;">&uarr; &darr;<input id="adj-y" type="range" min="0" max="100" value="50" oninput="changeAdj('y',this.value)" style="width:85px;accent-color:var(--gold);"><span id="adj-yv" style="width:20px;text-align:right;">50</span></label>
+  <label style="display:flex;align-items:center;gap:5px;">Zoom<input id="adj-z" type="range" min="80" max="220" value="100" oninput="changeAdj('z',this.value)" style="width:85px;accent-color:var(--gold);"><span id="adj-zv" style="width:36px;text-align:right;">100%</span></label>
+  <button onclick="resetAdj()" style="background:rgba(196,125,14,0.3);border:1px solid var(--gold);color:var(--gold-lt);padding:4px 10px;border-radius:4px;cursor:pointer;font-size:10px;">Reset</button>
+  <button onclick="document.getElementById('adj-panel').style.display='none'" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#F5F0E6;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:10px;">&#10005;</button>
+</div>
+
+<script>
+var editMode = false;
+var STORAGE_PREFIX = 'carta_edit_';
+var photoPrefix = 'carta_photo_';
+var adjPrefix = 'carta_adj_';
+var currentPhotoTarget = null;
+var currentAdjTarget = null;
+var REPO = 'lodgemaderalabrada-stack/carta_ml';
+var PHOTO_IDS = ['imgP1','imgP2','imgP3','imgP4','imgP5','imgP6','imgP7','imgP8'];
+
+function toggleEdit() {
+  editMode = !editMode;
+  document.body.classList.toggle('edit-mode', editMode);
+  document.querySelectorAll('[data-editable]').forEach(function(el) {
+    el.contentEditable = editMode ? 'true' : 'false';
+  });
+  var btn = document.getElementById('btn-edit');
+  btn.textContent = editMode ? '\u2713 Editando' : '\u270F\uFE0E Editar';
+  btn.style.background = editMode ? 'rgba(196,125,14,0.5)' : 'rgba(196,125,14,0.15)';
+}
+
+document.addEventListener('input', function(e) {
+  var el = e.target.closest ? e.target.closest('[data-editable]') : null;
+  if (!el && e.target.hasAttribute && e.target.hasAttribute('data-editable')) el = e.target;
+  if (!el) return;
+  var idx = Array.from(document.querySelectorAll('[data-editable]')).indexOf(el);
+  if (idx >= 0) { try { localStorage.setItem(STORAGE_PREFIX + idx, el.innerHTML); } catch(err) {} }
+});
+
+function triggerPhotoChange(imgId) {
+  currentPhotoTarget = imgId;
+  document.getElementById('photoFileInput').click();
+}
+
+function handlePhotoFile(input) {
+  if (!input.files || !input.files[0]) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var src = e.target.result;
+    var img2 = new Image();
+    img2.onload = function() {
+      var canvas = document.createElement('canvas');
+      var maxW = 1200, maxH = 1200;
+      var w = img2.width, h = img2.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      if (h > maxH) { w = Math.round(w * maxH / h); h = maxH; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img2, 0, 0, w, h);
+      var compressed = canvas.toDataURL('image/jpeg', 0.78);
+      var target = document.getElementById(currentPhotoTarget);
+      if (target) target.src = compressed;
+      try { localStorage.setItem(photoPrefix + currentPhotoTarget, compressed); } catch(err) {}
+    };
+    img2.src = src;
+  };
+  reader.readAsDataURL(input.files[0]);
+  input.value = '';
+}
+
+function getAdj(id) {
+  var s = localStorage.getItem(adjPrefix + id);
+  return s ? JSON.parse(s) : {x:50,y:50,z:100};
+}
+function saveAdj(id, adj) {
+  try { localStorage.setItem(adjPrefix + id, JSON.stringify(adj)); } catch(e) {}
+}
+function applyAdj(id) {
+  var adj = getAdj(id);
+  var img = document.getElementById(id);
+  if (!img) return;
+  img.style.objectPosition = adj.x + '% ' + adj.y + '%';
+  img.style.transform = 'scale(' + adj.z / 100 + ')';
+  img.style.transformOrigin = '50% 50%';
+}
+function openAdj(id) {
+  currentAdjTarget = id;
+  var adj = getAdj(id);
+  var panel = document.getElementById('adj-panel');
+  panel.style.display = 'flex';
+  panel.dataset.target = id;
+  document.getElementById('adj-x').value = adj.x;
+  document.getElementById('adj-y').value = adj.y;
+  document.getElementById('adj-z').value = adj.z;
+  updateAdjLabels(adj);
+}
+function changeAdj(axis, val) {
+  var id = document.getElementById('adj-panel').dataset.target;
+  var adj = getAdj(id);
+  val = parseInt(val);
+  if (axis === 'x') adj.x = val;
+  else if (axis === 'y') adj.y = val;
+  else adj.z = val;
+  saveAdj(id, adj);
+  applyAdj(id);
+  updateAdjLabels(adj);
+}
+function updateAdjLabels(adj) {
+  document.getElementById('adj-xv').textContent = adj.x;
+  document.getElementById('adj-yv').textContent = adj.y;
+  document.getElementById('adj-zv').textContent = adj.z + '%';
+}
+function resetAdj() {
+  var id = document.getElementById('adj-panel').dataset.target;
+  var adj = {x:50,y:50,z:100};
+  saveAdj(id, adj);
+  applyAdj(id);
+  document.getElementById('adj-x').value = 50;
+  document.getElementById('adj-y').value = 50;
+  document.getElementById('adj-z').value = 100;
+  updateAdjLabels(adj);
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  // restore text
+  document.querySelectorAll('[data-editable]').forEach(function(el, idx) {
+    var saved = localStorage.getItem(STORAGE_PREFIX + idx);
+    if (saved !== null) el.innerHTML = saved;
+  });
+  // restore photos
+  PHOTO_IDS.forEach(function(id) {
+    var src = localStorage.getItem(photoPrefix + id);
+    var img = document.getElementById(id);
+    if (src && img) img.src = src;
+    applyAdj(id);
+  });
+  // set all editable to contenteditable=false initially
+  document.querySelectorAll('[data-editable]').forEach(function(el) {
+    el.contentEditable = 'false';
+  });
+});
+
+// ── GITHUB SAVE ────────────────────────────────────────────────────────────
+
+function strToBase64(str) {
+  var bytes = new TextEncoder().encode(str);
+  var bin = '';
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function buildSaveHTML() {
+  var clone = document.documentElement.cloneNode(true);
+  var body = clone.querySelector('body');
+  body.classList.remove('edit-mode');
+
+  // Reset edit button
+  var btnE = clone.querySelector('#btn-edit');
+  if (btnE) { btnE.textContent = '\u270F\uFE0E Editar'; btnE.style.background = 'rgba(196,125,14,0.15)'; }
+  var btnS = clone.querySelector('#btnSave');
+  if (btnS) { btnS.textContent = '\uD83D\uDCBE Guardar'; btnS.disabled = false; btnS.style.background = 'rgba(46,204,113,0.15)'; }
+
+  // Remove contenteditable
+  clone.querySelectorAll('[contenteditable]').forEach(function(el) { el.removeAttribute('contenteditable'); });
+
+  // Bake in photo srcs and their styles (includes object-position + transform from applyAdj)
+  PHOTO_IDS.forEach(function(id) {
+    var src = document.getElementById(id);
+    var dst = clone.querySelector('#' + id);
+    if (src && dst) {
+      dst.setAttribute('src', src.src);
+      if (src.style.cssText) dst.style.cssText = src.style.cssText;
+    }
+  });
+
+  // Bake in edited text
+  var srcEls = document.querySelectorAll('[data-editable]');
+  var dstEls = clone.querySelectorAll('[data-editable]');
+  srcEls.forEach(function(el, i) {
+    if (dstEls[i]) dstEls[i].innerHTML = el.innerHTML;
+  });
+
+  // Update PHOTO_IDS in baked script
+  clone.querySelectorAll('script').forEach(function(s) {
+    if (s.textContent.indexOf('var PHOTO_IDS') !== -1) {
+      s.textContent = s.textContent.replace(
+        /var PHOTO_IDS = \[.*?\];/,
+        'var PHOTO_IDS = ' + JSON.stringify(PHOTO_IDS) + ';'
+      );
+    }
+  });
+
+  return '<!DOCTYPE html>\n' + clone.outerHTML;
+}
+
+async function saveVersion() {
+  var btn = document.getElementById('btnSave');
+  var origText = btn.textContent;
+  btn.disabled = true;
+
+  var token = localStorage.getItem('gh_pat');
+  if (!token) {
+    token = prompt('Token de acceso GitHub (se guarda en este navegador):');
+    if (!token) { btn.disabled = false; return; }
+    localStorage.setItem('gh_pat', token.trim());
+    token = token.trim();
+  }
+
+  var headers = { 'Authorization': 'token ' + token, 'Content-Type': 'application/json' };
+  var base = 'https://api.github.com/repos/' + REPO;
+
+  try {
+    btn.textContent = 'Preparando\u2026';
+    var html = buildSaveHTML();
+
+    btn.textContent = 'Subiendo\u2026';
+    var blobRes = await fetch(base + '/git/blobs', {
+      method: 'POST', headers: headers,
+      body: JSON.stringify({ content: strToBase64(html), encoding: 'base64' })
+    });
+    if (!blobRes.ok) {
+      var errB = await blobRes.json();
+      if (blobRes.status === 401) localStorage.removeItem('gh_pat');
+      throw new Error(errB.message || 'Error blob (' + blobRes.status + ')');
+    }
+    var blob = await blobRes.json();
+
+    var refRes = await fetch(base + '/git/refs/heads/master', { headers: headers });
+    var ref = await refRes.json();
+    var headSha = ref.object.sha;
+
+    var commitRes = await fetch(base + '/git/commits/' + headSha, { headers: headers });
+    var commit = await commitRes.json();
+
+    var treeRes = await fetch(base + '/git/trees', {
+      method: 'POST', headers: headers,
+      body: JSON.stringify({
+        base_tree: commit.tree.sha,
+        tree: [{ path: 'index.html', mode: '100644', type: 'blob', sha: blob.sha }]
+      })
+    });
+    var tree = await treeRes.json();
+
+    var now = new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' });
+    var newCommitRes = await fetch(base + '/git/commits', {
+      method: 'POST', headers: headers,
+      body: JSON.stringify({
+        message: 'Carta actualizada desde editor web \u2014 ' + now,
+        tree: tree.sha,
+        parents: [headSha]
+      })
+    });
+    var newCommit = await newCommitRes.json();
+
+    // Actualizar master y gh-pages
+    await fetch(base + '/git/refs/heads/master', {
+      method: 'PATCH', headers: headers,
+      body: JSON.stringify({ sha: newCommit.sha })
+    });
+    await fetch(base + '/git/refs/heads/gh-pages', {
+      method: 'PATCH', headers: headers,
+      body: JSON.stringify({ sha: newCommit.sha })
+    });
+
+    // Limpiar localStorage
+    document.querySelectorAll('[data-editable]').forEach(function(el, idx) {
+      localStorage.removeItem(STORAGE_PREFIX + idx);
+    });
+    PHOTO_IDS.forEach(function(id) {
+      localStorage.removeItem(photoPrefix + id);
+      localStorage.removeItem(adjPrefix + id);
+    });
+
+    btn.textContent = '\u2714 Publicado!';
+    btn.style.background = 'rgba(22,160,133,0.6)';
+    setTimeout(function() {
+      btn.textContent = origText;
+      btn.style.background = 'rgba(46,204,113,0.15)';
+      btn.disabled = false;
+    }, 4000);
+
+  } catch(e) {
+    alert('No se pudo guardar:\n' + e.message);
+    btn.textContent = origText;
+    btn.disabled = false;
+  }
+}
+</script>
+
+</body>
+</html>
+
+
