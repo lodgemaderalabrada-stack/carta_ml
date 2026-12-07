@@ -98,13 +98,16 @@ body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-ser
   width: 25mm; height: 35mm; opacity: 0.82; pointer-events: none; z-index: 1;
 }
 
+/* ── TOPBAR: oculto ── */
+.page-topbar { display: none; }
+
 /* ── CONTENT GRID ── */
 .content-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 20px;
-  padding: 6mm 11mm 0 18mm;
-  height: calc(297mm - 3px - 10mm - 78mm - 9mm);
+  gap: 0 22px;
+  padding: 8mm 11mm 0 18mm;
+  height: calc(297mm - 3px - 78mm - 9mm);
   overflow: hidden;
   position: relative;
   z-index: 1;
@@ -114,19 +117,13 @@ body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-ser
 /* ── VINE BORDER ── */
 .vine-border {
   position: absolute;
-  left: 5mm; top: calc(10mm + 78mm + 5mm); bottom: 9mm;
+  left: 5mm; top: calc(78mm + 5mm); bottom: 9mm;
   width: 7mm; opacity: 0.18; pointer-events: none; z-index: 0;
 }
 
-/* ── CORNER CLUSTERS ── */
-.corner-cluster-r {
-  position: absolute; bottom: 0; right: 0;
-  width: 65mm; height: 65mm; opacity: 0.14; pointer-events: none; z-index: 0;
-}
-.corner-cluster-l {
-  position: absolute; bottom: 0; left: 0;
-  width: 45mm; height: 45mm; opacity: 0.08; pointer-events: none; z-index: 0;
-}
+/* ── CORNER CLUSTERS: ocultos ── */
+.corner-cluster-r, .corner-cluster-l,
+.corner-palm-r, .corner-palm-l { display: none; }
 
 /* ── FOOTER ── */
 .page-footer {
@@ -140,20 +137,38 @@ body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-ser
 /* ── SUB HEAD ── */
 .sub-head {
   display: flex; align-items: center; gap: 7px;
-  margin: 10px 0 5px; position: relative; z-index: 1;
+  margin: 12px 0 6px; position: relative; z-index: 1;
 }
-.sub-icon { width: 18px; height: 18px; flex-shrink: 0; }
+.sub-icon { width: 20px; height: 20px; flex-shrink: 0; }
 .sub-label {
-  font-family: 'Cinzel', serif; font-size: 8pt; font-weight: 700;
+  font-family: 'Cinzel', serif; font-size: 10.5pt; font-weight: 700;
   color: var(--deep-green); letter-spacing: 1.5px; white-space: nowrap;
 }
 .sub-rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--mid-green) 0%, transparent 100%); opacity: 0.45; }
 
 /* ── VINE DIVIDER ── */
-.vine-div { width: 100%; height: 14px; opacity: 0.35; display: block; margin: 3px 0; }
+.vine-div { width: 100%; height: 14px; opacity: 0.35; display: block; margin: 4px 0; }
 
 /* ── DISH ── */
-.dish { padding: 5px 0; border-bottom: 1px solid rgba(196,125,14,0.14); position: relative; z-index: 1; }
+.dish { padding: 7px 0; border-bottom: 1px solid rgba(196,125,14,0.14); position: relative; z-index: 1; }
+
+/* ── CATEGORY CONTROLS (edit mode only) ── */
+.dish-remove-ctrl {
+  position: absolute; right: -18px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(220,50,50,0.5);
+  background: rgba(220,50,50,0.12); color: #c0392b; font-size: 11px; line-height: 1;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.15s; padding: 0;
+}
+.dish:hover .dish-remove-ctrl { opacity: 1; }
+.category-add-ctrl {
+  display: flex; align-items: center; gap: 5px;
+  font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--gold);
+  cursor: pointer; padding: 4px 0 2px; opacity: 0.6; transition: opacity 0.15s;
+  border: none; background: none; width: 100%;
+}
+.category-add-ctrl:hover { opacity: 1; }
+.category-add-ctrl::before { content: '+'; font-size: 13px; font-weight: 700; }
 .dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
 .dish-name {
   font-family: 'Cormorant Garamond', serif; font-size: 12.5pt; font-weight: 600;
@@ -255,7 +270,7 @@ body.edit-mode [data-editable]:focus {
 /* ── PRINT ── */
 @media print {
   body { margin: 0; padding: 0; background: white; }
-  #toolbar, #adj-panel, .hero-btns { display: none !important; }
+  #toolbar, #adj-panel, .hero-btns, .dish-remove-ctrl, .category-add-ctrl { display: none !important; }
   .page { margin: 0 !important; box-shadow: none !important; break-after: page; page-break-after: always; }
   .page:last-of-type { break-after: auto; page-break-after: auto; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -283,36 +298,6 @@ body.edit-mode [data-editable]:focus {
 <div class="page portada" style="position:relative;overflow:hidden;">
   <img id="imgP1" class="hero-img" src="./fotos/cover_noche.jpg" alt="Madera Labrada Lodge">
   <div class="portada-gradient"></div>
-
-  <!-- Silueta palmera fondo derecha — ambiente, no decoración -->
-  <svg style="position:absolute;bottom:0;right:-8mm;width:72mm;opacity:0.09;pointer-events:none;z-index:1;" viewBox="0 0 220 380" xmlns="http://www.w3.org/2000/svg">
-    <path d="M110,380 Q105,320 108,260 Q112,200 108,145" stroke="#C8D8B0" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <path d="M108,145 Q68,112 30,124 Q58,112 88,132 Q62,116 42,128 Q70,114 96,138Z" fill="#C8D8B0"/>
-    <path d="M108,145 Q148,112 186,124 Q158,112 128,132 Q158,116 178,128 Q150,114 120,138Z" fill="#C8D8B0"/>
-    <path d="M108,145 Q75,96 48,74 Q76,110 102,138Z" fill="#C8D8B0"/>
-    <path d="M108,145 Q141,96 168,74 Q140,110 114,138Z" fill="#C8D8B0"/>
-    <path d="M108,145 Q92,88 86,52 Q98,96 106,132Z" fill="#C8D8B0"/>
-    <path d="M108,145 Q124,88 130,52 Q118,96 110,132Z" fill="#C8D8B0"/>
-    <path d="M108,145 Q104,72 107,30 Q107,96 108,130Z" fill="#C8D8B0"/>
-  </svg>
-
-  <!-- Fronda tropical fondo izquierda — solo textura -->
-  <svg style="position:absolute;top:20mm;left:-10mm;width:55mm;opacity:0.07;pointer-events:none;z-index:1;" viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20,200 Q40,150 80,110 Q120,70 155,30" stroke="#C8D8B0" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <path d="M40,165 Q18,155 10,162Z" fill="#C8D8B0"/>
-    <path d="M52,148 Q30,136 22,144Z" fill="#C8D8B0"/>
-    <path d="M65,130 Q44,118 36,126Z" fill="#C8D8B0"/>
-    <path d="M78,112 Q58,100 50,108Z" fill="#C8D8B0"/>
-    <path d="M92,94 Q72,82 64,90Z" fill="#C8D8B0"/>
-    <path d="M106,76 Q88,64 80,72Z" fill="#C8D8B0"/>
-    <path d="M120,58 Q102,46 95,54Z" fill="#C8D8B0"/>
-    <path d="M40,165 Q62,155 70,162Z" fill="#C8D8B0"/>
-    <path d="M52,148 Q74,136 82,144Z" fill="#C8D8B0"/>
-    <path d="M65,130 Q86,118 94,126Z" fill="#C8D8B0"/>
-    <path d="M78,112 Q99,100 106,108Z" fill="#C8D8B0"/>
-    <path d="M92,94 Q112,82 120,90Z" fill="#C8D8B0"/>
-    <path d="M106,76 Q126,64 134,72Z" fill="#C8D8B0"/>
-  </svg>
 
   <!-- Center glass card -->
   <div class="portada-center-card">
@@ -1175,12 +1160,55 @@ var currentAdjTarget = null;
 var REPO = 'lodgemaderalabrada-stack/carta_ml';
 var PHOTO_IDS = ['imgP1','imgP2','imgP3','imgP4','imgP5','imgP6','imgP7','imgP8'];
 
+function injectCategoryControls() {
+  // For each sub-head, find its following .dish siblings and add controls
+  document.querySelectorAll('.sub-head').forEach(function(head) {
+    var dishes = [];
+    var node = head.nextElementSibling;
+    while (node && node.classList.contains('dish')) { dishes.push(node); node = node.nextElementSibling; }
+    // Add × button to each dish
+    dishes.forEach(function(dish) {
+      if (dish.querySelector('.dish-remove-ctrl')) return;
+      var btn = document.createElement('button');
+      btn.className = 'dish-remove-ctrl';
+      btn.title = 'Quitar plato';
+      btn.textContent = '\u00D7';
+      btn.onclick = function(e) { e.stopPropagation(); dish.remove(); };
+      dish.appendChild(btn);
+    });
+    // Add "+ plato" button after last dish
+    var lastDish = dishes[dishes.length - 1];
+    if (!lastDish) return;
+    var addBtn = document.createElement('button');
+    addBtn.className = 'category-add-ctrl';
+    addBtn.textContent = ' Agregar plato';
+    addBtn.onclick = function() {
+      var newDish = document.createElement('div');
+      newDish.className = 'dish';
+      newDish.innerHTML = '<div class="dish-top"><span class="dish-name" data-editable contenteditable="true">Nuevo plato</span><span class="dish-price" data-editable contenteditable="true">S/ 0</span></div><div class="dish-desc" data-editable contenteditable="true">descripción</div>';
+      var rmBtn = document.createElement('button');
+      rmBtn.className = 'dish-remove-ctrl';
+      rmBtn.title = 'Quitar plato';
+      rmBtn.textContent = '\u00D7';
+      rmBtn.onclick = function(e) { e.stopPropagation(); newDish.remove(); };
+      newDish.appendChild(rmBtn);
+      addBtn.parentNode.insertBefore(newDish, addBtn);
+    };
+    lastDish.parentNode.insertBefore(addBtn, lastDish.nextSibling);
+  });
+}
+
+function removeCategoryControls() {
+  document.querySelectorAll('.dish-remove-ctrl, .category-add-ctrl').forEach(function(el) { el.remove(); });
+}
+
 function toggleEdit() {
   editMode = !editMode;
   document.body.classList.toggle('edit-mode', editMode);
   document.querySelectorAll('[data-editable]').forEach(function(el) {
     el.contentEditable = editMode ? 'true' : 'false';
   });
+  if (editMode) injectCategoryControls(); else removeCategoryControls();
   var btn = document.getElementById('btn-edit');
   btn.textContent = editMode ? '\u2713 Editando' : '\u270F\uFE0E Editar';
   btn.style.background = editMode ? 'rgba(196,125,14,0.5)' : 'rgba(196,125,14,0.15)';
@@ -1318,6 +1346,9 @@ function buildSaveHTML() {
 
   // Remove contenteditable
   clone.querySelectorAll('[contenteditable]').forEach(function(el) { el.removeAttribute('contenteditable'); });
+
+  // Strip category edit controls
+  clone.querySelectorAll('.dish-remove-ctrl, .category-add-ctrl').forEach(function(el) { el.remove(); });
 
   // Bake in photo srcs and their styles (includes object-position + transform from applyAdj)
   PHOTO_IDS.forEach(function(id) {
