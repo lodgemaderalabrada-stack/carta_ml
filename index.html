@@ -1487,13 +1487,17 @@ async function saveVersion() {
 
 // ── AUTO-FIT: zoom por página cuando el contenido desborda ──
 function colScrollH(col) {
-  // Con overflow:hidden el navegador puede no reportar scrollHeight real;
-  // forzar overflow:scroll temporalmente para leer la altura real del contenido.
-  var prev = col.style.overflow;
-  col.style.overflow = 'scroll';
-  var sh = col.scrollHeight;
-  col.style.overflow = prev;
-  return sh;
+  // scrollHeight con overflow:hidden en el padre no es confiable;
+  // se mide clonando el contenido en un div libre fuera del DOM.
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;top:-9999px;left:-9999px;'
+    + 'width:' + col.clientWidth + 'px;'
+    + 'overflow:visible;visibility:hidden;pointer-events:none;';
+  probe.innerHTML = col.innerHTML;
+  document.body.appendChild(probe);
+  var h = probe.scrollHeight;
+  document.body.removeChild(probe);
+  return h;
 }
 function autoFitPages() {
   document.querySelectorAll('.page:not(.portada)').forEach(function(page) {
@@ -1515,6 +1519,7 @@ function autoFitPages() {
 }
 requestAnimationFrame(function() { requestAnimationFrame(autoFitPages); });
 window.addEventListener('load', function() { setTimeout(autoFitPages, 150); });
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(autoFitPages); }
 
 // ── KENE BAND: patrón geométrico amazónico (kené Shipibo-Conibo) ──
 (function() {
