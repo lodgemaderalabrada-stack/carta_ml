@@ -1324,7 +1324,7 @@ window.addEventListener('DOMContentLoaded', function() {
     var src = localStorage.getItem(photoPrefix + id);
     var img = document.getElementById(id);
     if (src && img) img.src = src;
-    applyAdj(id);
+    if (localStorage.getItem(adjPrefix + id)) applyAdj(id);
   });
   // set all editable to contenteditable=false initially
   document.querySelectorAll('[data-editable]').forEach(function(el) {
