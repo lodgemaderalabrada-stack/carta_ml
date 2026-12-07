@@ -110,7 +110,6 @@ body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-ser
   overflow: hidden;
   position: relative;
   z-index: 1;
-  zoom: var(--pg-zoom, 1);
 }
 .col { position: relative; z-index: 1; overflow: hidden; }
 
@@ -138,19 +137,19 @@ body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-ser
 /* ── SUB HEAD ── */
 .sub-head {
   display: flex; align-items: center; gap: 7px;
-  margin: 12px 0 6px; position: relative; z-index: 1;
+  margin: calc(var(--pg-s, 1) * 12px) 0 calc(var(--pg-s, 1) * 6px); position: relative; z-index: 1;
 }
 .sub-label {
-  font-family: 'Cinzel', serif; font-size: 11.5pt; font-weight: 700;
+  font-family: 'Cinzel', serif; font-size: calc(var(--pg-s, 1) * 11.5pt); font-weight: 700;
   color: var(--deep-green); letter-spacing: 1.5px; white-space: nowrap;
 }
 .sub-rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--mid-green) 0%, transparent 100%); opacity: 0.45; }
 
 /* ── VINE DIVIDER ── */
-.vine-div { width: 100%; height: 14px; opacity: 0.35; display: block; margin: 4px 0; }
+.vine-div { width: 100%; height: calc(var(--pg-s, 1) * 14px); opacity: 0.35; display: block; margin: calc(var(--pg-s, 1) * 4px) 0; }
 
 /* ── DISH ── */
-.dish { padding: 7px 0; border-bottom: 1px solid rgba(196,125,14,0.14); position: relative; z-index: 1; }
+.dish { padding: calc(var(--pg-s, 1) * 7px) 0; border-bottom: 1px solid rgba(196,125,14,0.14); position: relative; z-index: 1; }
 
 /* ── CATEGORY CONTROLS (edit mode only) ── */
 .dish-remove-ctrl {
@@ -171,15 +170,15 @@ body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-ser
 .category-add-ctrl::before { content: '+'; font-size: 13px; font-weight: 700; }
 .dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
 .dish-name {
-  font-family: 'Cormorant Garamond', serif; font-size: 14pt; font-weight: 600;
+  font-family: 'Cormorant Garamond', serif; font-size: calc(var(--pg-s, 1) * 14pt); font-weight: 600;
   color: var(--text); flex: 1; line-height: 1.25;
 }
 .dish-price {
-  font-family: 'Inter', sans-serif; font-size: 16pt; font-weight: 700;
+  font-family: 'Inter', sans-serif; font-size: calc(var(--pg-s, 1) * 16pt); font-weight: 700;
   color: var(--gold); white-space: nowrap; flex-shrink: 0;
 }
 .dish-desc {
-  font-family: 'Inter', sans-serif; font-size: 10.5pt;
+  font-family: 'Inter', sans-serif; font-size: calc(var(--pg-s, 1) * 10.5pt);
   color: var(--text-muted); line-height: 1.4; margin-top: 2px;
 }
 .badge {
@@ -200,9 +199,9 @@ body { background: #D9D4C8; padding: 24px 0 60px; font-family: 'Inter', sans-ser
   align-items: baseline; padding: 4px 0;
   border-bottom: 1px solid rgba(196,125,14,0.14); position: relative; z-index: 1;
 }
-.juice-name { font-family: 'Cormorant Garamond', serif; font-size: 14pt; font-weight: 600; color: var(--text); }
-.juice-sm { font-family: 'Inter', sans-serif; font-size: 11pt; color: var(--text-muted); text-align: right; }
-.juice-lg { font-family: 'Inter', sans-serif; font-size: 15pt; font-weight: 700; color: var(--gold); text-align: right; }
+.juice-name { font-family: 'Cormorant Garamond', serif; font-size: calc(var(--pg-s, 1) * 14pt); font-weight: 600; color: var(--text); }
+.juice-sm { font-family: 'Inter', sans-serif; font-size: calc(var(--pg-s, 1) * 11pt); color: var(--text-muted); text-align: right; }
+.juice-lg { font-family: 'Inter', sans-serif; font-size: calc(var(--pg-s, 1) * 15pt); font-weight: 700; color: var(--gold); text-align: right; }
 
 /* ── EDIT MODE ── */
 body.edit-mode [data-editable]:hover,
@@ -274,7 +273,7 @@ body.edit-mode [data-editable]:focus {
   height: 9mm;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.15;
+  opacity: 0.08;
 }
 
 /* ── PRINT ── */
@@ -1501,7 +1500,7 @@ function colScrollH(col) {
 }
 function autoFitPages() {
   document.querySelectorAll('.page:not(.portada)').forEach(function(page) {
-    page.style.removeProperty('--pg-zoom');
+    page.style.removeProperty('--pg-s');
   });
   document.body.offsetHeight; // forzar reflow
   document.querySelectorAll('.page:not(.portada)').forEach(function(page) {
@@ -1513,8 +1512,9 @@ function autoFitPages() {
     if (availH <= 0) return;
     var maxH = Math.max.apply(null, cols.map(colScrollH));
     if (maxH <= availH + 1) return;
-    var z = Math.max(0.70, Math.floor((availH / maxH) * 100) / 100);
-    page.style.setProperty('--pg-zoom', String(z));
+    // Escala real: reduce font-size/padding via calc(--pg-s * X)
+    var s = Math.max(0.72, Math.floor((availH / maxH) * 100) / 100);
+    page.style.setProperty('--pg-s', String(s));
   });
 }
 requestAnimationFrame(function() { requestAnimationFrame(autoFitPages); });
