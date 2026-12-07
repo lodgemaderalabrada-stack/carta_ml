@@ -230,17 +230,19 @@ body.edit-mode [data-editable]:focus {
   border: 1px solid rgba(212,160,48,0.4); border-radius: 4px; min-width: 140mm;
 }
 .portada-label {
-  font-family: 'Cinzel', serif; font-size: 8pt; color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: 8pt; font-weight: 700; color: #F5B830;
   letter-spacing: 5px; display: block;
+  text-shadow: 0 0 8px rgba(245,184,48,0.5);
 }
-.portada-rule { width: 50px; height: 1.5px; background: var(--gold); margin: 8px auto; }
+.portada-rule { width: 50px; height: 2px; background: #F5B830; margin: 8px auto; }
 .portada-name {
   font-family: 'Cinzel', serif; font-size: 42pt; font-weight: 700;
   color: #FDF8F0; line-height: 1.1; display: block;
 }
 .portada-lodge {
-  font-family: 'Cinzel', serif; font-size: 13pt; font-weight: 400;
-  color: var(--gold-lt); letter-spacing: 7px; display: block; margin-top: 4px;
+  font-family: 'Cinzel', serif; font-size: 13pt; font-weight: 700;
+  color: #F5B830; letter-spacing: 7px; display: block; margin-top: 4px;
+  text-shadow: 0 0 8px rgba(245,184,48,0.5);
 }
 .portada-subtitle {
   font-family: 'Cormorant Garamond', serif; font-size: 15pt;
@@ -252,7 +254,7 @@ body.edit-mode [data-editable]:focus {
   display: flex; align-items: center; justify-content: center; gap: 32px;
 }
 .portada-contact { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.portada-contact-label { font-family: 'Cinzel', serif; font-size: 6pt; color: var(--gold); letter-spacing: 1px; }
+.portada-contact-label { font-family: 'Cinzel', serif; font-size: 6pt; font-weight: 700; color: #F5B830; letter-spacing: 1px; text-shadow: 0 0 6px rgba(245,184,48,0.4); }
 .portada-contact-val { font-family: 'Inter', sans-serif; font-size: 9pt; color: var(--cream); }
 .portada-sep { width: 1px; height: 20px; background: rgba(196,125,14,0.4); }
 
@@ -1324,7 +1326,7 @@ window.addEventListener('DOMContentLoaded', function() {
     var src = localStorage.getItem(photoPrefix + id);
     var img = document.getElementById(id);
     if (src && img) img.src = src;
-    applyAdj(id);
+    if (localStorage.getItem(adjPrefix + id)) applyAdj(id);
   });
   // set all editable to contenteditable=false initially
   document.querySelectorAll('[data-editable]').forEach(function(el) {
